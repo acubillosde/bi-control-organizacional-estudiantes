@@ -3,6 +3,8 @@
 // Lista de 43 medidas por escribir, con lo que cada una debe responder. Use exactamente estos
 // nombres. Cree una tabla vacía _Medidas (Inicio > Escribir datos > Cargar), escriba allí cada
 // medida y organícela en la carpeta indicada. Los umbrales son de una política FICTICIA.
+// Ejemplos resueltos sobre Aurora, para adaptar a su modelo: casos/verificacion_aurora.md
+//   Controles V06 · relación inactiva V07 · semáforo V09 · titular V12 · Benford V13 · duplicados V14 · límites V15
 // La referencia completa se publica después de la entrega del T4.
 // =====================================================================================
 

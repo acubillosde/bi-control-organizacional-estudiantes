@@ -17,10 +17,10 @@ Regla práctica: si la respuesta es una característica de cada registro ("¿est
 Una columna calculada mira una fila a la vez. En la fórmula
 
 ```
-mismo_usuario = fPagos[usuario_registra] = fPagos[usuario_aprueba]
+mismo_usuario = IF ( fPagos[usuario_registra] = fPagos[usuario_aprueba], 1, 0 )
 ```
 
-Power BI compara las dos columnas en la fila 1, escribe VERDADERO o FALSO, pasa a la fila 2, y así con las 1.808 filas. Eso es el contexto de fila: "la fila en la que estoy".
+Power BI compara las dos columnas en la fila 1, escribe 1 si coinciden o 0 si no, pasa a la fila 2, y así con las 1.808 filas. Eso es el contexto de fila: "la fila en la que estoy".
 
 ## Contexto de filtro
 
@@ -38,7 +38,7 @@ muestra $10.312.513.775 en una tarjeta sin filtros, y una cifra distinta para ca
 
 ```
 Pagos = COUNTROWS ( fPagos )
-Pagos mismo usuario = CALCULATE ( [Pagos], fPagos[mismo_usuario] = TRUE () )
+Pagos mismo usuario = CALCULATE ( [Pagos], fPagos[mismo_usuario] = 1 )
 % mismo usuario = DIVIDE ( [Pagos mismo usuario], [Pagos] )
 ```
 

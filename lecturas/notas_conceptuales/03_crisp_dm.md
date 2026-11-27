@@ -18,7 +18,7 @@ Las flechas dobles marcan los retornos más frecuentes; la punteada indica que u
 | --- | --- | --- | --- |
 | 1 · Comprensión del negocio | ¿Qué decisión se va a tomar y qué es un éxito? | Objetivo, criterio de éxito, definición de "anomalía" | La junta quiere saber qué pagos revisar; anomalía = pago que incumple una política escrita |
 | 2 · Comprensión de los datos | ¿Qué datos hay y qué tan confiables son? | Inventario y perfil de calidad | Seis CSV; el maestro de proveedores tiene NIT con formatos distintos |
-| 3 · Preparación de los datos | ¿Qué hay que limpiar, unir o derivar? | Datos listos y reglas documentadas | NIT normalizado; columnas `mismo_usuario` y `pago_antes_aprobacion` |
+| 3 · Preparación de los datos | ¿Qué hay que limpiar, unir o derivar? | Datos listos y reglas documentadas | NIT normalizado; columnas `mismo_usuario` y `aprobacion_dia_no_habil` |
 | 4 · Modelado | ¿Qué técnica responde la pregunta? | Reglas, pruebas estadísticas o modelos | Reglas de negocio, duplicados, Benford por usuario |
 | 5 · Evaluación | ¿El resultado responde la pregunta del negocio? | Hallazgos con evidencia y falsos positivos | Cada alerta tiene su explicación posible y el soporte que se pide |
 | 6 · Despliegue | ¿Cómo se usa en el día a día? | Tablero, responsables, frecuencia | Tablero mensual para la junta con indicadores y umbrales |

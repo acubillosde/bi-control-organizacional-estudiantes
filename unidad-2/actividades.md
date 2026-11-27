@@ -52,7 +52,7 @@ Esta actividad **no repite** el T1: allí se perfilaron transacciones; aquí se 
 ---
 
 ## L2 (parte 1) · Laboratorio en clase: modelo y DAX (S2, en equipo)
-Construir el modelo y escribir las medidas de las carpetas 1 a 3 de la lista de [`medidas.dax`](../practicas-powerbi/03_dax/medidas.dax); empiecen por las que pide el T2. Se entrega junto con la parte 2 (U3).
+Lleguen con el modelo y las medidas del T2. En clase, revisen sus definiciones y escriban **al menos cinco medidas nuevas** de las carpetas 1 a 3 de la lista de [`medidas.dax`](../practicas-powerbi/03_dax/medidas.dax), empezando por las de controles (carpeta 3). Se entrega junto con la parte 2 (U3).
 
 ## Matriz de indicadores de control de COAGUA (S2, en equipo, insumo del Avance 2)
 

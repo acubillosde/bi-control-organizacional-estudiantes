@@ -8,6 +8,7 @@
 - **La práctica 02 pasa a ser una guía sin respuestas;** la solución de referencia se publica después del Avance 1.
 - **`datos/resultados/` se entrega con el T4** (por el aula virtual o un *release*) y ya no viene en el repositorio. Sustituye la decisión 10 en lo relativo a esos archivos.
 - Los cronogramas de los tres sábados incluyen el quiz de entrada y, en el S1 y el S2, un bloque de modelo de datos sobre Aurora.
+- **Correcciones:** la lectura 5 usa la misma relación activa de calendario que Aurora; `mismo_usuario` vale 1 o 0 en lecturas y láminas; la pregunta 8 del quiz U2 no señala relaciones del caso de los equipos; el L2 parte 1 pide al menos cinco medidas nuevas y las guías remiten a los ejemplos resueltos sobre Aurora.
 - **Base de datos como mejores prácticas:** el curso se trabaja con CSV; en el sábado 3 se demuestra Aurora en PostgreSQL ([guía](casos/aurora_base_de_datos.md) y [conexión](casos/aurora_conexion_power_bi.md), opcionales y sin nota). La clínica integradora pasa de 60 a 40 minutos.
 - **Las soluciones de COAGUA salen del repositorio:** `consultas.m` trae solo la función de lectura y el calendario, `medidas.dax` solo la lista de medidas, y los scripts de analítica se publican después de cada entrega.
 

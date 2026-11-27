@@ -17,6 +17,8 @@ Construir una canalización ETL reproducible que cargue los datos de COAGUA, les
 4. **Sus consultas.** Cree una consulta por cada archivo de `datos/integrador/` que su modelo necesite y asigne los tipos de dato. Decida si cada tabla es un hecho o una dimensión, nómbrela con el prefijo `f` o `d` y justifique la decisión (lectura 2).
 5. **Columnas de control.** Derive estas columnas con esos nombres, que usan las medidas del curso. Escriba la lógica, ubique cada una en la tabla que corresponda y explique **qué control de auditoría habilita**:
 
+   La verificación [V03 de Aurora](../../casos/verificacion_aurora.md) muestra cómo construir columnas de control en Power Query.
+
    | Columna | Control que habilita |
    |---|---|
    | `factura_normalizada` | Duplicados aproximados |

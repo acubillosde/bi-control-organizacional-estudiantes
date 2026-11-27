@@ -39,7 +39,7 @@ Entre dos tablas solo puede haber una relación activa (línea continua en el pa
 
 Esto ocurre cuando una dimensión cumple dos papeles (dimensión de rol):
 
-- `dCalendario` se relaciona con `fPagos` por `fecha_pago` (activa: cuándo salió el dinero) y por `fecha_aprobacion` (inactiva: cuándo se autorizó).
+- En Aurora, `dCalendario` se relaciona con `fPagos` por `fecha_aprobacion` (activa: cuándo se autorizó) y por `fecha_pago` (inactiva: cuándo salió el dinero). Cuál queda activa depende de la pregunta y se documenta.
 - `dEmpleados` se relaciona con `fPagos` por `usuario_aprueba` (activa) y podría relacionarse también por `usuario_registra` (inactiva).
 
 Para el control, las dimensiones de rol son centrales: la prueba "quien registra no aprueba" compara precisamente los dos papeles del mismo empleado.
@@ -55,4 +55,4 @@ Para el control, las dimensiones de rol son centrales: la prueba "quien registra
 
 1. ¿Cuál es la clave primaria de `dProveedores` y dónde aparece como clave foránea?
 2. ¿Por qué una relación muchos a muchos entre dos hechos suele ser un error?
-3. ¿Qué pregunta de auditoría necesita la relación inactiva por `fecha_aprobacion`?
+3. ¿Qué pregunta de auditoría necesita la relación inactiva por `fecha_pago`?

@@ -53,7 +53,7 @@ Seleccione una opción por pregunta.
 - c) Porque es más rápido de escribir
 - d) Porque la medida se recalcula según los filtros del usuario
 
-**8.** La relación entre `dCalendario` y `fPagos[fecha_aprobacion]` está inactiva. Para usarla en una medida se emplea…
+**8.** Entre `dCalendario` y una tabla de hechos hay dos relaciones por fecha y una está inactiva. Para usarla en una medida se emplea…
 
 - a) USERELATIONSHIP dentro de CALCULATE
 - b) LOOKUPVALUE

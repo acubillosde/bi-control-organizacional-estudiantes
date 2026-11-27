@@ -4,6 +4,8 @@
 
 [`medidas.dax`](medidas.dax) trae la lista de medidas en 7 carpetas, con lo que cada una debe responder: **las fórmulas las escribe su equipo**. Esta guía explica los conceptos que debe dominar. La referencia completa se publica después de la entrega del T4.
 
+**Ejemplos resueltos para adaptar.** La [guía de verificación de Aurora](../../casos/verificacion_aurora.md) trae medidas DAX sobre Aurora: controles (V06), relación inactiva (V07), semáforo (V09), titular dinámico (V12), Benford (V13), duplicados (V14) y pagos cerca del límite (V15). Entiéndalas allí y escriba las de COAGUA.
+
 ## Conceptos clave
 
 | Concepto | Dónde se ve | Pregunta de comprensión |
