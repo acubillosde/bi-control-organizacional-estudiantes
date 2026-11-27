@@ -1,5 +1,6 @@
 # CHANGELOG
 
+
 ## 2026-11-27 · Lecturas previas, teoría del modelo de datos y soluciones protegidas
 
 - **Lecturas previas con quiz de entrada** para liberar tiempo de clase (S1 40 min, S2 10 min, S3 10 min). Siete [notas conceptuales](lecturas/notas_conceptuales/README.md) con ejemplos de Aurora y tres quices de entrada. Valen 1 % cada uno dentro del componente Quices (15 %); los quices de cierre U1 a U4 pasan de 3,75 % a 3 %. Los porcentajes oficiales no cambian.
