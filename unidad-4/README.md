@@ -27,5 +27,6 @@
 | Caso | [Watson](../casos/caso_watson.md) |
 | Verificación en Power BI y Python (caso Aurora) | [V13 a V17](../casos/verificacion_aurora.md): prediga, construya en Power BI, contraste en Python, compare y concluya con los datos de Aurora |
 | Prácticas | [03 DAX (Benford, alertas)](../practicas-powerbi/03_dax/README.md) · [05 Python/R](../practicas-powerbi/05_python_r/README.md) |
-| Scripts | [`deteccion_anomalias.py`](../scripts/deteccion_anomalias.py) · [`modelo_credito.py`](../scripts/modelo_credito.py) |
+| Scripts | `deteccion_anomalias.py` y `modelo_credito.py`: se publican al cerrar el T4 |
+| Mejores prácticas con base de datos (opcional, sin nota) | [Aurora en una base de datos](../casos/aurora_base_de_datos.md) · [Conexión desde Power BI](../casos/aurora_conexion_power_bi.md) |
 | Quiz de cierre | [Quiz U4](../evaluacion/quizzes/quiz_u4.md) |

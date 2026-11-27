@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## 2026-11-27 · Lecturas previas, teoría del modelo de datos y soluciones protegidas
+
+- **Lecturas previas con quiz de entrada** para liberar tiempo de clase (S1 40 min, S2 10 min, S3 10 min). Siete [notas conceptuales](lecturas/notas_conceptuales/README.md) con ejemplos de Aurora y tres quices de entrada. Valen 1 % cada uno dentro del componente Quices (15 %); los quices de cierre U1 a U4 pasan de 3,75 % a 3 %. Los porcentajes oficiales no cambian.
+- **Horas independientes:** siguen en 72. Las lecturas previas (2,58 h) caben dentro de cada tramo: P2 baja a 1 h, T0 a 3,25 h, L1 a 2,92 h y L9 a 1,75 h.
+- **Aurora en clase y COAGUA solo para los equipos:** las soluciones de COAGUA no se publican antes de su entrega.
+- **La práctica 02 pasa a ser una guía sin respuestas;** la solución de referencia se publica después del Avance 1.
+- **`datos/resultados/` se entrega con el T4** (por el aula virtual o un *release*) y ya no viene en el repositorio. Sustituye la decisión 10 en lo relativo a esos archivos.
+- Los cronogramas de los tres sábados incluyen el quiz de entrada y, en el S1 y el S2, un bloque de modelo de datos sobre Aurora.
+- **Base de datos como mejores prácticas:** el curso se trabaja con CSV; en el sábado 3 se demuestra Aurora en PostgreSQL ([guía](casos/aurora_base_de_datos.md) y [conexión](casos/aurora_conexion_power_bi.md), opcionales y sin nota). La clínica integradora pasa de 60 a 40 minutos.
+- **Las soluciones de COAGUA salen del repositorio:** `consultas.m` trae solo la función de lectura y el calendario, `medidas.dax` solo la lista de medidas, y los scripts de analítica se publican después de cada entrega.
+
+
+
 
 ## 2026-11-26 · Tiendas Aurora es el eje de las clases
 
@@ -100,7 +113,7 @@ La sesión de casos del S1 usa la Distribuidora Andina (ficticio) y la DIARI. Se
 7. **Organización ficticia:** Cooperativa Agrofinanciera Los Guaduales (COAGUA). Segunda industria (profundización B): retail ("Almacenes Mirador", también ficticia).
 8. **Caso colombiano actual** que complementa a SYSCO: la DIARI de la Contraloría General de la República, documentada por la OCDE (2021).
 9. **Políticas del caso ficticias:** límites de aprobación, calificación A–E por mora, topes por línea y límite de 300 M por cliente. No se atribuyen a normas reales.
-10. **Separación de repositorios:** al de estudiantes no van las guías del docente, las presentaciones, las respuestas, las soluciones, la clave de anomalías, las notas de facilitación, el generador de datos (porque revela la lógica de inyección) ni el script de control de calidad. Los resultados precalculados (`datos/resultados/`) **sí** se publican, para quienes no tienen Python.
+10. **Separación de repositorios:** al de estudiantes no van las guías del docente, las presentaciones, las respuestas, las soluciones, la clave de anomalías, las notas de facilitación, el generador de datos (porque revela la lógica de inyección) ni el script de control de calidad. Los resultados precalculados (`datos/resultados/`) **sí** se publican, para quienes no tienen Python. *(Modificada el 2026-11-27: los resultados precalculados se entregan con el T4.)*
 11. **Quices** en `evaluacion/quizzes/` (y no dentro de cada unidad) para tener un solo banco. Cada unidad enlaza al suyo.
 12. **Docente:** no se incluyó el nombre ni el correo del profesor que registra el PDF. Queda un campo por completar.
 13. **Tiempo real (RA2):** cubierto parcialmente, con actualización programada y diseño de monitoreo continuo. El streaming queda fuera de alcance porque requiere licencias.

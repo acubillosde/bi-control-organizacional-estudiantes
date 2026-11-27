@@ -39,7 +39,7 @@ El docente proyecta una página con estos 6 defectos. Los equipos deben identifi
 
 Plantilla de una página:
 
-1. **Contexto:** qué se revisó, el periodo y la población (por ejemplo, "6.288 pagos de 2025 por $ X").
+1. **Contexto:** qué se revisó, el periodo y la población (por ejemplo, "N pagos de 2025 por $ X").
 2. **Conflicto o hallazgo:** la evidencia principal, cuantificada.
 3. **Implicación:** el riesgo, a quién afecta y cuánto cuesta.
 4. **Resolución:** recomendación accionable con responsable y plazo.

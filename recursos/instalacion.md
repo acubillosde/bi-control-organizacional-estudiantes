@@ -27,4 +27,4 @@ Power BI Desktop **no tiene versión para macOS**. Hay cuatro alternativas, de m
 - [ ] Power BI Desktop abre y muestra la versión en *Ayuda → Acerca de*.
 - [ ] Se cargó `datos/integrador/pagos.csv` y la vista previa muestra 12 columnas.
 - [ ] El cuaderno `unidad-1/t0_exploracion_pagos.ipynb` abre (en Colab o en su computador) y `pd.read_csv` carga `pagos.csv` con 12 columnas.
-- [ ] *(Opcional)* `python scripts/deteccion_anomalias.py` se ejecuta sin errores.
+- [ ] *(Opcional)* `python -c "import pandas, sklearn"` termina sin errores.

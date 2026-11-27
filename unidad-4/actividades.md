@@ -7,8 +7,8 @@ Con la tabla `benford_resumen.csv` y una muestra impresa de 30 pagos:
 3. Si solo puede revisar 25 pagos, ¿usaría muestreo estadístico o dirigido? Justifique con la NIA 530.
 
 ## L3 · Laboratorio en clase: alertas e Isolation Forest (S3, en equipo, 2%)
-1. Ejecute (o use los ya generados) `scripts/deteccion_anomalias.py`.
-2. Cargue `fAlertas` y `fPuntajePagos` y relaciónelos con `fPagos`.
+1. Use los archivos que recibió con el T4 (o ejecute los scripts, que se publican al cerrar el T4).
+2. Cargue en su modelo las tablas de alertas y de puntajes por pago y relaciónelas con su tabla de pagos. Justifique la cardinalidad que elija.
 3. Cree una página con la matriz prueba × centro de costo, la dispersión puntaje de Isolation Forest vs. valor, y una tabla de los **10 pagos de prioridad alta** (alertados por las reglas **y** por el modelo).
 4. Para 3 de esos pagos, redacte en una línea qué haría el auditor (procedimiento, evidencia que solicitaría y responsable).
 
@@ -20,7 +20,9 @@ Con la tabla `benford_resumen.csv` y una muestra impresa de 30 pagos:
 
 Este taller se hace **antes** del S3 (aula invertida): llega al sábado con la mecánica dominada y el S3 se dedica a interpretar.
 
-1. Implemente en DAX (carpetas 3 y 4 de `medidas.dax`): Benford con MAD y conformidad, pagos en grupos duplicados, valor potencialmente duplicado, pagos sobre el límite y pagos en día no hábil.
+**Resultados precalculados.** `alertas_pagos.csv`, `puntaje_pagos.csv`, `benford_resumen.csv` y `creditos_puntaje.csv` se entregan con este enunciado, por el aula virtual o un *release* del repositorio. Cópielos en [`datos/resultados/`](../datos/resultados/README.md). Los scripts que los generan se publican al cerrar el T4. Los usará aquí (paso 4), en el ejercicio forense y en el L3.
+
+1. Escriba en DAX (carpetas 3 y 4 de la lista de `medidas.dax`): Benford con MAD y conformidad, pagos en grupos duplicados, valor potencialmente duplicado, pagos sobre el límite y pagos en día no hábil.
 2. Construya la gráfica Benford (observado vs. esperado) con un segmentador por `usuario_registra`. ¿Qué usuario se desvía? ¿Con cuántos registros? ¿Es concluyente?
 3. Diseñe y documente **una regla propia** que no esté en la práctica, por ejemplo: pagos del mismo valor a proveedores distintos el mismo día, o proveedores cuyo único aprobador es siempre la misma persona.
 4. Compare sus resultados con `alertas_pagos.csv`. ¿Coinciden? Explique las diferencias.
@@ -48,8 +50,8 @@ Esta actividad **no repite** el T4. Aplica la lógica de las pruebas a otra indu
 
 Esta actividad **no repite** el L3: allí se consumieron puntajes precalculados; aquí el equipo **entrena, evalúa y explica** un modelo.
 1. **Elegir una opción.**
-   - *Python:* Isolation Forest dentro de Power Query ([script](../practicas-powerbi/05_python_r/isolation_forest_powerquery.py)), probando 3 valores de `contamination` (0.01, 0.02, 0.05).
-   - *R o Python:* regresión logística de incumplimiento ([script R](../practicas-powerbi/05_python_r/regresion_logistica_powerquery.R) o `scripts/modelo_credito.py`).
+   - *Python:* Isolation Forest dentro de Power Query (`isolation_forest_powerquery.py`, que se publica después del S3), probando 3 valores de `contamination` (0.01, 0.02, 0.05).
+   - *R o Python:* regresión logística de incumplimiento (`regresion_logistica_powerquery.R`, que se publica después del S3, o `scripts/modelo_credito.py`).
 2. **Evaluar.** Para Isolation Forest, ¿cuántas alertas genera cada nivel de contaminación y cuántas coinciden con las reglas? Para la regresión logística, reporte el AUC y la tasa de incumplimiento por decil de probabilidad.
 3. **Prescribir.** Proponga una regla de acción (qué hacer según el puntaje y la exposición) y estime cuántos casos tendría que revisar el equipo de auditoría cada mes.
 4. **Límites.** Explique en 5 líneas un riesgo del modelo (sesgo, fuga de información, deriva, explicabilidad) y cómo lo mitigaría.

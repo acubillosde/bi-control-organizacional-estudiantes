@@ -1,6 +1,6 @@
 # Quiz de cierre · Unidad 4: Analítica para el aseguramiento
 
-_3.75% de la nota. 25 minutos. Individual._
+_3% de la nota. 25 minutos. Individual._
 
 Seleccione una opción por pregunta.
 

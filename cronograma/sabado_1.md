@@ -1,18 +1,23 @@
 # Sábado 1 · U1 completa + inicio de U2
 
 **Fecha de ejemplo:** sábado 20 de febrero de 2027 · **Horario:** 08:00–17:00 (8 h efectivas + 1 h de almuerzo)
-**Preparación previa del estudiante:** quiz diagnóstico, ficha de lectura, Taller T0 con Power BI instalado.
+**Preparación previa del estudiante:** quiz diagnóstico, ficha de lectura, Taller T0 con Power BI instalado y las [lecturas previas del S1](../lecturas/notas_conceptuales/README.md) (notas 1 a 3 y [caso Distribuidora Andina](../casos/caso_distribuidora_andina.md), actos I–III; 75 min).
 
 | Hora | Bloque | Unidad | Actividad | Modalidad | RA | Evidencia |
 |---|---|---|---|---|---|---|
-| 08:00–08:30 | B1 | U1 | Encuadre: objetivos, ruta, evaluación, caso integrador y **caso de demostración Tiendas Aurora**; resultados del quiz diagnóstico | Exposición dialogada | — | — |
-| 08:30–09:20 | B1 | U1 | ¿Qué es BI? Definición, objetivos, componentes: fuentes, ETL, data warehouse, modelo, informes y dashboards, **con Aurora como ejemplo** | Mini clase + preguntas detonantes | RA1 | Participación |
+| 08:00–08:05 | B1 | U1 | [Quiz de entrada S1](../evaluacion/quizzes/quiz_entrada_s1.md) sobre las lecturas previas | Individual | RA1 | Quiz (1%) |
+| 08:05–08:35 | B1 | U1 | Encuadre: objetivos, ruta, evaluación, caso integrador y **caso de demostración Tiendas Aurora**; resultados del quiz diagnóstico | Exposición dialogada | — | — |
+| 08:35–09:15 | B1 | U1 | ¿Qué es BI? Definición y objetivos, y «De los datos a la decisión» con los pagos de marzo **de Aurora**. Los componentes se traen leídos (lectura 1) | Mini clase + preguntas detonantes | RA1 | Participación |
+| 09:15–09:20 | — | — | Holgura | — | — | — |
 | 09:20–09:30 | — | — | Pausa activa | — | — | — |
 | 09:30–10:00 | B1 | U1 | BI frente a Business Analytics: lluvia de ideas y tabla comparativa en equipos | Trabajo en equipo | RA1 | Tabla comparativa |
-| 10:00–10:40 | B2 | U1 | Ciclo de vida analítico y CRISP-DM aplicado a una auditoría de pagos **sobre Aurora**, con predicción y verificación en vivo | Mini clase | RA1 | — |
-| 10:40–11:30 | B2 | U1 | Casos: Distribuidora Andina (ficticio, 2004) y DIARI de la Contraloría (caso colombiano actual). Discusión en equipos y plenaria | Método del caso | RA1, RA2 | Respuestas de la guía |
+| 10:00–10:20 | B2 | U1 | CRISP-DM aplicado a «detectar pagos irregulares» **en Aurora**, con predicción y verificación en vivo. Las fases se traen leídas (lectura 3) | Aplicación en vivo | RA1 | — |
+| 10:20–10:35 | B2 | U1 | Modelo de datos: del transaccional al analítico (Aurora, 3'), granularidad, hechos y dimensiones (Aurora, 10') y consigna para COAGUA (2') | Teoría aplicada | RA1 | Participación |
+| 10:35–11:15 | B2 | U1 | Casos: Distribuidora Andina (ficticio, 2004; los actos I–III se leen antes) y DIARI de la Contraloría (caso colombiano actual). Discusión en equipos y plenaria | Método del caso | RA1, RA2 | Respuestas de la guía |
+| 11:15–11:30 | B2 | U1 | Conformación de equipos y asignación de exposiciones (S2 y S3) | Organización | — | Acta de equipos |
 | 11:30–11:40 | — | — | Pausa activa | — | — | — |
-| 11:40–12:00 | B2 | U1 | Conformación de equipos, asignación de exposiciones (S2 y S3) y lanzamiento del caso integrador | Organización | — | Acta de equipos |
+| 11:40–11:45 | B2 | U1 | Lanzamiento del caso integrador | Organización | — | — |
+| 11:45–12:00 | — | — | Holgura | — | — | — |
 | 12:00–13:00 | — | — | **Almuerzo** | — | — | — |
 | 13:00–14:50 | B3 | U1 | **Laboratorio L1 · Del diagnóstico al plan de transformación (sin computador).** Pregunta y definición de anomalía (CRISP-DM, fase 1) e inventario de fuentes de COAGUA, tras el diagnóstico y el plan de Aurora como demostración (38' con las instrucciones); diagnóstico rápido de madurez de BI con evidencia: una pregunta por dimensión y banderas (31'); plan de transformación en tres horizontes sobre los frentes críticos (31'); galería de planes (10') | Taller de caso | RA1, RA2 | Diagnóstico rápido y plan de transformación (L1, 2%) |
 | 14:50–15:00 | — | — | Pausa activa | — | — | — |

@@ -1,6 +1,6 @@
 # Quiz de cierre · Unidad 3: Visualización y comunicación
 
-_3.75% de la nota. 20 minutos. Individual._
+_3% de la nota. 20 minutos. Individual._
 
 Seleccione una opción por pregunta.
 

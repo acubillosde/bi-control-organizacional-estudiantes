@@ -1,14 +1,17 @@
 # Sábado 2 · Resto de U2 + U3
 
 **Fecha de ejemplo:** sábado 6 de marzo de 2027 · **Horario:** 08:00–17:00
-**Preparación previa del estudiante:** Quiz U1, lecturas de Schafheitle et al. y Pauwels et al., caso del centro comercial, T1, T2, profundización A (diagnóstico de madurez de BI), **Avance 1 entregado** (miércoles 3 de marzo).
+**Preparación previa del estudiante:** [lecturas previas del S2](../lecturas/notas_conceptuales/README.md) (notas 4 a 6; 65 min), Quiz U1, lecturas de Schafheitle et al. y Pauwels et al., caso del centro comercial, T1, T2, profundización A (diagnóstico de madurez de BI), **Avance 1 entregado** (miércoles 3 de marzo).
 
 | Hora | Bloque | Unidad | Actividad | Modalidad | RA | Evidencia |
 |---|---|---|---|---|---|---|
-| 08:00–08:15 | B1 | U2 | Retroalimentación general del Avance 1 (errores frecuentes de modelado) | Plenaria | RA1 | — |
-| 08:15–09:00 | B1 | U2 | Modelo estrella: hechos y dimensiones, cardinalidad, dirección de filtro, tabla de fechas, roles (fecha de pago vs. aprobación), **demostrado sobre Aurora** | Mini clase + demo | RA1 | — |
+| 08:00–08:05 | B1 | U2 | [Quiz de entrada S2](../evaluacion/quizzes/quiz_entrada_s2.md) sobre las lecturas previas | Individual | RA1 | Quiz (1%) |
+| 08:05–08:20 | B1 | U2 | Retroalimentación general del Avance 1 (errores frecuentes de modelado) | Plenaria | RA1 | — |
+| 08:20–08:57 | B1 | U2 | Teoría del modelo **sobre Aurora**: estrella frente a tabla plana (12'), relaciones, cardinalidad y filtro (15'), contexto de fila y de filtro en DAX (10') | Teoría + demostración | RA1 | Participación |
+| 08:57–09:00 | — | — | Holgura | — | — | — |
 | 09:00–09:10 | — | — | Pausa activa | — | — | — |
-| 09:10–10:00 | B1 | U2 | **Laboratorio L2 (parte 1):** medidas DAX de control (SUM, DIVIDE, CALCULATE, filtros, inteligencia de tiempo) | Laboratorio guiado | RA1, RA2 | `.pbix` L2 |
+| 09:10–09:18 | B1 | U2 | El indicador de segregación de funciones en tres medidas, **en Aurora** (5'), y consigna para COAGUA (3') | Aplicación | RA1, RA2 | Participación |
+| 09:18–10:00 | B1 | U2 | **Laboratorio L2 (parte 1):** medidas DAX de control (SUM, DIVIDE, CALCULATE, filtros, inteligencia de tiempo) | Laboratorio guiado | RA1, RA2 | `.pbix` L2 |
 | 10:00–10:25 | B2 | U2 | Rol estratégico de BI en el control: datificación y control (Schafheitle et al.); KPI vs. KRI; cuadro de mando integral y dashboards de monitoreo (Pauwels et al.) | Seminario | RA2 | Participación |
 | 10:25–10:55 | B2 | U2 | **Exposición:** caso del centro comercial (equipo expositor 15' + réplica 7' + plenaria 8') | Exposición de equipo | RA2, RA3 | Rúbrica de exposición |
 | 10:55–11:10 | B2 | U2 | **Debrief del diagnóstico de madurez de BI:** agregado anónimo de la cohorte, contraste con el modelo del caso, **revisión del plan de transformación del equipo (qué mantienen y qué cambian, con qué evidencia)**, metacognición y cierre (ver la [guía del caso](../casos/caso_centro_comercial.md#debrief)) | Plenaria | RA1, RA2 | Participación |

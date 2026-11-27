@@ -1,6 +1,6 @@
 # Quiz de cierre · Unidad 1: BI y Business Analytics
 
-_3.75% de la nota. 25 minutos. Individual._
+_3% de la nota. 25 minutos. Individual._
 
 Seleccione una opción por pregunta.
 

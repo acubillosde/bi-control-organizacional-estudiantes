@@ -6,9 +6,11 @@ Hay tres formas de llevar un modelo de aprendizaje automático (ML) a Power BI. 
 
 | Opción | Cómo | Cuándo usarla |
 |---|---|---|
-| A. Precalcular fuera de Power BI | Ejecutar `scripts/deteccion_anomalias.py` o `scripts/modelo_credito.py` y cargar el CSV resultante (`datos/resultados/`) | Recomendada. Es reproducible y no depende de la configuración de Python en Power BI |
+| A. Precalcular fuera de Power BI | Cargar los CSV que se reciben con el T4 (`datos/resultados/`) o generados con los scripts, una vez publicados | Recomendada. Es reproducible y no depende de la configuración de Python en Power BI |
 | B. Script en Power Query | *Transformar → Ejecutar script de Python/R* sobre una consulta | Para demostrar la integración. Requiere Python o R instalado y configurado |
 | C. Visual de Python/R | Visual que ejecuta código con los campos seleccionados | Solo para gráficos especializados. No sirve para alimentar medidas |
+
+**Cuándo se publican los scripts.** `scripts/deteccion_anomalias.py` y `scripts/modelo_credito.py`, al cerrar el T4; `isolation_forest_powerquery.py` y `regresion_logistica_powerquery.R`, después del S3. Se entregan por el aula virtual o un *release* del repositorio.
 
 ## Opción A (todos)
 ```bash
@@ -16,17 +18,17 @@ pip install -r scripts/requirements.txt
 python scripts/deteccion_anomalias.py      # genera alertas_pagos.csv, puntaje_pagos.csv, benford_resumen.csv
 python scripts/modelo_credito.py           # genera creditos_puntaje.csv
 ```
-Luego, en Power Query, cree `fAlertas` y `fPuntajePagos` (ver `01_power_query/consultas.m`) y una consulta análoga para `creditos_puntaje.csv`, relacionada 1:1 con `fCreditos`.
+Los CSV se reciben con el enunciado del [T4](../../unidad-4/actividades.md#t4), sin necesidad de ejecutar nada. Luego, en Power Query, cargue las tablas de alertas y puntajes (ver `01_power_query/consultas.m`) y haga una consulta análoga para `creditos_puntaje.csv`; relaciónelas en su modelo.
 
 ## Opción B · Python (profundización C)
 1. *Archivo → Opciones y configuración → Opciones → Scripts de Python*: seleccione su instalación de Python, que debe tener pandas y scikit-learn.
 2. Duplique la consulta `fPagos` y llámela `fPagosIF`.
-3. *Transformar → Ejecutar script de Python* y pegue [`isolation_forest_powerquery.py`](isolation_forest_powerquery.py).
+3. *Transformar → Ejecutar script de Python* y pegue `isolation_forest_powerquery.py`.
 4. En la tabla resultante, expanda `resultado`.
 5. Relacione `fPagosIF[id_pago]` con `fPagos[id_pago]` (1:1).
 
 ## Opción B · R (alternativa)
-Igual que la anterior, sobre `fCreditos` y con [`regresion_logistica_powerquery.R`](regresion_logistica_powerquery.R). Solo requiere R base.
+Igual que la anterior, sobre la tabla de créditos y con `regresion_logistica_powerquery.R`. Solo requiere R base.
 
 ## Limitaciones que debe conocer el estudiante
 - Los scripts de Python y R en Power Query se ejecutan **en el equipo local**. Para actualizar en Power BI Service se requiere una puerta de enlace personal (*gateway*), y sus condiciones dependen de la licencia (**pendiente de verificación** con la documentación vigente de Microsoft).

@@ -15,9 +15,15 @@ El estado de cada enlace está en [`recursos/enlaces_verificados.md`](../recurso
 
 ---
 
+## Notas conceptuales del curso
+
+Siete lecturas cortas que se hacen antes de cada sábado y se verifican con un quiz de entrada: [índice de las notas conceptuales](notas_conceptuales/README.md).
+
+---
+
 ## Pre-S1
 
-<a id="pre-s1"></a>Para la ficha de revisión documental (P2–P3), el estudiante elige **un** texto de la sección *Reportes y artículos* del syllabus oficial. Lista sugerida por extensión compatible con 2 h:
+<a id="pre-s1"></a>Para la ficha de revisión documental (P2–P3), el estudiante elige **un** texto de la sección *Reportes y artículos* del syllabus oficial. Lista sugerida (la actividad P2 tiene 1 h asignada: priorice las opciones más cortas o una selección del capítulo; la columna de horas es la estimación de lectura completa):
 
 | Opción | Referencia | Extensión | Complejidad | Horas |
 |---|---|---|---|---:|
@@ -35,7 +41,7 @@ El estado de cada enlace está en [`recursos/enlaces_verificados.md`](../recurso
 
 | Tipo | Referencia | Uso en el curso | Horas |
 |---|---|---|---:|
-| Obligatoria | Una de las opciones pre-S1 (arriba) | Ficha de revisión documental | 2.0 |
+| Obligatoria | Una de las opciones pre-S1 (arriba) | Ficha de revisión documental | 1.0 |
 | Obligatoria (consulta en el S1) | Jensen, K. (2016). *IBM CRISP-DM Guide*. IBM. Versión vigente consultable: IBM (s.f.), *IBM SPSS Modeler CRISP-DM Guide*. **Pendiente de verificación:** el autor "Jensen" no figura en la versión vigente | Fases de CRISP-DM en el S1 B2 | (presencial) |
 | Complementaria | Chapman, P., Clinton, J., Kerber, R., Khabaza, T., Reinartz, T., Shearer, C. y Wirth, R. (2000). *CRISP-DM 1.0: Step-by-step data mining guide*. SPSS | Documento original de CRISP-DM | — |
 | Propuesta (contraste) | IBM (2015). *ASUM-DM* (Analytics Solutions Unified Method for Data Mining/Predictive Analytics). **Pendiente de verificación:** el documento original de IBM no se pudo consultar (acceso denegado); el año y la relación con CRISP-DM se confirmaron en fuentes secundarias | Contraste con CRISP-DM en el S1 (diapositiva de ampliación). No se evalúa | — |
@@ -53,7 +59,7 @@ El estado de cada enlace está en [`recursos/enlaces_verificados.md`](../recurso
 
 | Tipo | Referencia | Uso en el curso | Horas |
 |---|---|---|---:|
-| **Obligatoria** | Schafheitle, S., Weibel, A., Ebert, I., Kasper, G., Schank, C. y Leicht-Deobald, U. (2020). No stone left unturned? Toward a framework for the impact of datafication technologies on organizational control. *Academy of Management Discoveries*, 6(3), 455–487. https://doi.org/10.5465/amd.2019.0002 | Pieza central de U2. 33 p, alta (8 p/h) | 4.0 |
+| **Obligatoria** | Schafheitle, S., Weibel, A., Ebert, I., Kasper, G., Schank, C. y Leicht-Deobald, U. (2020). No stone left unturned? Toward a framework for the impact of datafication technologies on organizational control. *Academy of Management Discoveries*, 6(3), 455–487. https://doi.org/10.5465/amd.2019.0002 | Pieza central de U2. 33 p, alta (8 p/h) | 2.92 |
 | **Obligatoria** | Pauwels, K., Ambler, T., Clark, B. H., LaPointe, P., Reibstein, D., Skiera, B., Wierenga, B. y Wiesel, T. (2009). Dashboards as a service: Why, what, how, and what research is needed? *Journal of Service Research*, 12(2), 175–189. https://doi.org/10.1177/1094670509344213 | Etapas de desarrollo de un dashboard. 15 p, media-alta | 1.5 |
 | **Obligatoria (caso)** | Ramírez-Angulo, P. J. y Chaparro-Guevara, R. A. (2020). Business intelligence readiness assessment for a shopping mall: Challenges and future directions. *Journal of Cases on Information Technology*, 22(2), 18–33. https://doi.org/10.4018/JCIT.2020040102 | [Guía del caso](../casos/caso_centro_comercial.md). 16 p, media-alta | 1.5 |
 | Consulta (extensión opcional de la PA) | MinCiencias (s.f.). *Guía para la gestión de datos de investigación* | Roles y ciclo de vida del dato en la extensión opcional de la profundización A | (opcional) |
@@ -90,7 +96,7 @@ El estado de cada enlace está en [`recursos/enlaces_verificados.md`](../recurso
 | **Obligatoria (propuesta)** | COSO (2013). *Internal Control – Integrated Framework: Executive Summary*. Committee of Sponsoring Organizations of the Treadway Commission | Los cinco componentes del control interno. ≈10 p (est.) | 1.0 |
 | **Obligatoria** | Auditool (s.f.). *Métodos analíticos en la detección del fraude*. Blog de Auditool | Pruebas analíticas de fraude. ≈6 p (est.) | 0.5 |
 | **Obligatoria** | The Royal Society (2017). *Machine learning: The power and promise of computers that learn by example*. Resumen ejecutivo | Alcance y límites del ML. ≈12 p (est.) | 1.0 |
-| **Obligatoria (caso)** | Shih, W. (2012). *La construcción de Watson: ¡no tan elemental, querido!* Harvard Business School. **Pendiente de verificación:** número de caso y páginas | [Guía del caso](../casos/caso_watson.md). ≈20 p (est.) | 2.0 |
+| **Obligatoria (caso)** | Shih, W. (2012). *La construcción de Watson: ¡no tan elemental, querido!* Harvard Business School. **Pendiente de verificación:** número de caso y páginas | [Guía del caso](../casos/caso_watson.md). ≈20 p (est.) | 1.75 |
 | **Obligatoria de cierre (elegir una)** | Lemus-Delgado, D. y Pérez Navarro, R. (2020). Ciencia de datos y estudios globales: aportaciones y desafíos metodológicos. *Colombia Internacional*, (102), 41–62. https://doi.org/10.7440/colombiaint102.2020.03 | Límites metodológicos. 22 p, media | 2.0 |
 | | Cox, A. (2021). *The impact of AI, machine learning, automation and robotics on the information professions*. CILIP. Caps. 4 y 5 | Implicaciones profesionales | 2.0 |
 | Complementaria (libro) | Bramer, M. (2016). *Principles of Data Mining* (3.ª ed.). Springer | Algoritmos de minería | — |

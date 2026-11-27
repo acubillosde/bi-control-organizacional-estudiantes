@@ -40,7 +40,7 @@ Esta actividad **no repite** el T1: allí se perfilaron transacciones; aquí se 
 
 **RA:** RA1, RA2 · **Fecha límite:** viernes de la semana 3
 
-1. Construya el modelo según la [práctica 02](../practicas-powerbi/02_modelo_datos/README.md) y capture la vista de modelo.
+1. Diseñe y construya el modelo respondiendo las preguntas de la [práctica 02](../practicas-powerbi/02_modelo_datos/README.md) y capture la vista de modelo.
 2. Implemente las 10 medidas mínimas de la [práctica 03](../practicas-powerbi/03_dax/README.md).
 3. Diseñe **2 medidas propias** que respondan a preguntas de control que no estén en la práctica. Ejemplos: % del valor pagado a proveedores creados en el año o días promedio entre la aprobación y el pago por aprobador.
 4. Elabore un diccionario de medidas con nombre, fórmula, interpretación, umbral propuesto y responsable.
@@ -52,7 +52,7 @@ Esta actividad **no repite** el T1: allí se perfilaron transacciones; aquí se 
 ---
 
 ## L2 (parte 1) · Laboratorio en clase: modelo y DAX (S2, en equipo)
-Construir el modelo y las medidas de las carpetas 1 a 3 de [`medidas.dax`](../practicas-powerbi/03_dax/medidas.dax). Se entrega junto con la parte 2 (U3).
+Construir el modelo y escribir las medidas de las carpetas 1 a 3 de la lista de [`medidas.dax`](../practicas-powerbi/03_dax/medidas.dax); empiecen por las que pide el T2. Se entrega junto con la parte 2 (U3).
 
 ## Matriz de indicadores de control de COAGUA (S2, en equipo, insumo del Avance 2)
 

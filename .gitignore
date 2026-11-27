@@ -22,3 +22,9 @@ Thumbs.db
 
 # Credenciales de los equipos para la base en la nube: nunca se versionan
 infra/postgres/credenciales_equipos.csv
+
+# Salidas de los scripts de analítica: se entregan con el T4, no se versionan
+datos/resultados/*.csv
+
+# Material de trabajo del docente: no se copia a ningún repositorio
+insumos/

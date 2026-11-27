@@ -1,6 +1,6 @@
 # Quiz de cierre · Unidad 2: BI en el control organizacional
 
-_3.75% de la nota. 22 minutos. Individual. Las preguntas 1–5 evalúan las lecturas de la unidad._
+_3% de la nota. 22 minutos. Individual. Las preguntas 1–5 evalúan las lecturas de la unidad._
 
 Seleccione una opción por pregunta.
 

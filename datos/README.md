@@ -81,8 +81,8 @@ Datos del caso de demostración [Tiendas Aurora](../casos/caso_tiendas_aurora.md
 
 `gastos_viaje_retail.csv`: `id_gasto`, `id_empleado`, `fecha`, `ciudad`, `categoria` (Hotel, Alimentación, Transporte aéreo, Taxi), `valor`, `numero_recibo`, `tope_politica`, `aprobado_por`.
 
-## `resultados/` (precalculados)
-Salidas de `scripts/deteccion_anomalias.py` y `scripts/modelo_credito.py`: `alertas_pagos.csv`, `puntaje_pagos.csv`, `benford_resumen.csv` y `creditos_puntaje.csv`. Se incluyen en el repositorio para quien no tenga Python (por ejemplo, en Mac). Al volver a ejecutar los scripts se regeneran.
+## `resultados/` (se entregan con el T4)
+Salidas de `scripts/deteccion_anomalias.py` y `scripts/modelo_credito.py`: `alertas_pagos.csv`, `puntaje_pagos.csv`, `benford_resumen.csv` y `creditos_puntaje.csv`. **No vienen en el repositorio:** se entregan con el enunciado del [T4](../unidad-4/actividades.md#t4) (semana 5), por el aula virtual o un *release* del repositorio; cópielos en [`resultados/`](resultados/README.md). Los scripts que los generan se publican al cerrar el T4.
 
 ## Reproducibilidad
 Los datos se generaron con semilla fija. **No modifique los CSV**: todos los equipos deben trabajar sobre los mismos datos para que los resultados sean comparables.

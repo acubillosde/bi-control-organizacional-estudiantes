@@ -11,6 +11,9 @@ Las guías **no reproducen** el texto de los casos ni de los artículos, que tie
 | Ritz-Carlton: sistemas de información al servicio del cliente (HBS) | U3 | S2 B3 | Exposición + réplica | [caso_ritz_carlton.md](caso_ritz_carlton.md) (guía de lectura en [unidad-3/lecturas.md](../unidad-3/lecturas.md)) |
 | La construcción de Watson (HBS, 2012) | U4 | S3 B2 | Exposición + réplica | [caso_watson.md](caso_watson.md) |
 
+## Mejores prácticas con base de datos (opcional, sin nota)
+Al final del curso, Aurora pasa de los CSV a una base de datos con reglas y permisos: [Aurora en una base de datos](aurora_base_de_datos.md) y [conexión desde Power BI](aurora_conexion_power_bi.md). Cada equipo usa el usuario que le entrega el docente.
+
 ## Formato de exposición y réplica
 - **Equipo expositor (15'):** contexto, problema de decisión, análisis con un marco del curso, recomendación y lección para el control organizacional.
 - **Equipo de réplica (7'):** dos fortalezas, dos debilidades del análisis y una pregunta crítica.

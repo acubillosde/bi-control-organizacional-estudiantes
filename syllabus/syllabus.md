@@ -115,7 +115,7 @@ Agendas hora a hora: [Sábado 1](../cronograma/sabado_1.md) · [Sábado 2](../cr
 
 | Bloque oficial | Componente oficial | Peso | Desagregación en este curso | Modalidad |
 |---|---|---:|---|---|
-| 70% | Quices | 15% | Quices de cierre U1, U2, U3 y U4 (3.75% c/u). El quiz diagnóstico es formativo (0%) | Individual |
+| 70% | Quices | 15% | Quices de cierre U1, U2, U3 y U4 (3% c/u) y quices de entrada de los sábados 1, 2 y 3 sobre las lecturas previas (1% c/u). El quiz diagnóstico es formativo (0%) | Individual |
 | 70% | Informe de lectura previa | 10% | Ficha de revisión documental previa al S1 | Individual |
 | 70% | Talleres y trabajos en clase | 20% | Laboratorios en clase L1–L3 (2% c/u = 6%) · Talleres autónomos T0 (1%), T1–T4 (2% c/u) = 9% · Profundización A (2%), B (1.5%), C (1.5%) = 5% | Grupal* |
 | 70% | Exposiciones | 25% | Exposición o réplica de caso (10%) · Sustentación ante el comité de auditoría (15%) | Grupal |

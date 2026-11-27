@@ -1,12 +1,12 @@
 # Actividades · Unidad 1
 
-## <a id="t0"></a>T0 · Del dato al modelo (pre-S1, 3.5 h, individual —los equipos se forman en el S1—, 1%)
+## <a id="t0"></a>T0 · Del dato al modelo (pre-S1, 3.25 h, individual —los equipos se forman en el S1—, 1%)
 
 **RA:** RA1 · **Fecha límite:** viernes previo al S1, 23:59
 
 **Parte A. Entorno (1 h).** Instale Power BI Desktop según [`recursos/instalacion.md`](../recursos/instalacion.md) y complete la lista de verificación del entorno. Si usa Mac, indique qué alternativa usará.
 
-**Parte B. Exploración en Python (2.5 h).** Use el cuaderno [`t0_exploracion_pagos.ipynb`](t0_exploracion_pagos.ipynb) con *pandas* para cargar `datos/integrador/pagos.csv` y responder las preguntas siguientes. Puede ejecutarlo en **Google Colab, sin instalar nada**, o en Jupyter o VS Code (ver [instalación](../recursos/instalacion.md)). El cuaderno trae la carga de los datos, una tabla de equivalencias con Excel y la pregunta 1 resuelta como ejemplo; en las demás usted completa las líneas marcadas con `TODO`. No hace falta saber Python de antemano.
+**Parte B. Exploración en Python (2.25 h).** Use el cuaderno [`t0_exploracion_pagos.ipynb`](t0_exploracion_pagos.ipynb) con *pandas* para cargar `datos/integrador/pagos.csv` y responder las preguntas siguientes. Puede ejecutarlo en **Google Colab, sin instalar nada**, o en Jupyter o VS Code (ver [instalación](../recursos/instalacion.md)). El cuaderno trae la carga de los datos, una tabla de equivalencias con Excel y la pregunta 1 resuelta como ejemplo; en las demás usted completa las líneas marcadas con `TODO`. No hace falta saber Python de antemano.
 1. ¿Cuántos pagos hay y cuál es el valor total pagado en 2025?
 2. ¿Cuáles son los 5 proveedores con mayor valor pagado y qué porcentaje del total representan?
 3. ¿Cómo se distribuye el valor pagado por mes? ¿Hay algún mes atípico?
@@ -40,8 +40,8 @@
 **RA:** RA1 · **Fecha límite:** sábado de la semana 2, 23:59
 
 Aquí se hace el ETL que antes se hacía en clase. Parta del **plan de datos** del L1 (inventario de fuentes y reglas de calidad) y siga la [práctica 01](../practicas-powerbi/01_power_query/README.md):
-1. **ETL guiado (≈ 3 h).** Pasos 1 a 4 de la práctica: parámetro `RutaDatos`, función `fnLeerCsv`, dimensiones y hechos, incluidos `fCreditos` con `calificacion_esperada` y `fuera_de_politica`.
-2. **Perfilado y excepciones (≈ 1 h).** Pasos 5 y 6: perfilado con todo el conjunto de datos y `tExcepcionesCalidad`, con las **reglas que su equipo escribió en el L1**. Una frase por regla: ¿error de calidad o posible falla de control?
+1. **ETL (≈ 3 h).** Pasos 1 a 5 de la práctica: parámetro `RutaDatos`, función `fnLeerCsv`, calendario, sus consultas y las columnas de control.
+2. **Perfilado y excepciones (≈ 1 h).** Pasos 6 y 7: perfilado con todo el conjunto de datos y `tExcepcionesCalidad`, con las **reglas que su equipo escribió en el L1**. Una frase por regla: ¿error de calidad o posible falla de control?
 3. **Controles propios (≈ 0.5 h).** Cree **al menos tres columnas de control** que no estén en la práctica y una consulta nueva para un control adicional (por ejemplo: proveedores sin pagos, pagos a proveedores en estado distinto de «Activo» o facturas con fecha futura). Explique qué riesgo cubre cada una.
 4. **Documentación (≈ 1 h).** Documente el flujo ETL en una tabla con estas columnas: consulta, fuente, transformaciones clave, columnas derivadas y control que habilita. Indique en qué fase de CRISP-DM está cada paso.
 
