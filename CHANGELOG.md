@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-11-28 · Guía de Aurora: preparación paso a paso
+
+- La [guía de verificación de Aurora](casos/verificacion_aurora.md) explica en siete pasos la descarga y la carga de los seis CSV en Power BI, con los nombres de las consultas, los tipos de dato y una lista de comprobación.
+- Correcciones: el maestro de proveedores se carga como `proveedores_crudo` y `dProveedores` se crea en V02; las instrucciones de Python se refieren al cuaderno; V01 pide perfilar todo el conjunto de datos.
+
 
 ## 2026-11-27 · Lecturas previas, teoría del modelo de datos y soluciones protegidas
 

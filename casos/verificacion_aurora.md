@@ -10,16 +10,74 @@ En las clases de las unidades 1 a 4, el docente muestra los hechos de [Tiendas A
 5. **Busque el porqué.** Si no coinciden, revise el filtro, la relación, los duplicados, la fecha o el tipo de dato. Si Power BI y Python difieren entre sí, una de las dos tiene el error: no avance hasta saber cuál. Cada verificación trae una pista.
 6. **Concluya.** Escriba una frase sobre qué cambia en el control.
 
-**Para Python:** necesita `pandas` (`pip install pandas`) y ejecutar el comando desde la carpeta del repositorio. El script lee `datos/demo_aurora/` y no modifica nada. Sin argumentos, corre las 17 verificaciones.
+**Para Python:** abra el cuaderno en Google Colab, sin instalar nada (*Archivo → Abrir cuaderno → GitHub*, pegue la dirección de este repositorio y elija `casos/verificacion_aurora.ipynb`), o en su computador con Jupyter o VS Code y `pandas` instalado (`pip install pandas jupyter`). Ejecute una vez la celda de preparación y después la celda de cada verificación; *Ejecutar todo* corre las 17. El cuaderno lee los datos de Aurora y no modifica ningún archivo.
 
 > Los datos de Aurora son **sintéticos y fijos**: todos los equipos deben obtener el mismo valor. Los hallazgos de Aurora **no se trasladan** a COAGUA: sirven para aprender el método.
 
 ## Preparación (una sola vez)
 
-1. Abra Power BI Desktop y use **Obtener datos → Texto o CSV** para cargar las seis tablas de `datos/demo_aurora/`.
-2. Renombre las consultas: `pagos` → **fPagos**, `ventas_diarias` → **fVentas**, `proveedores` → **dProveedores**, `tiendas` → **dTiendas**, `empleados` → **dEmpleados**, `limites_aprobacion` → **dLimites**.
-3. Verifique los tipos: las columnas `fecha_*` y `fecha` como **Fecha**; `valor`, `ventas`, `tickets` y `devoluciones` como número entero.
-4. Las relaciones se crean en cada verificación que las necesita. Si su Power BI usa punto y coma (`;`) como separador de argumentos, cámbielo en las fórmulas de esta guía.
+Hágalo con calma: son unos 15 minutos y de esta carga dependen las 17 verificaciones. Antes de empezar, anote la predicción de [V01](#v01--cargue-las-seis-tablas-y-cuente-las-filas): ¿cuántas filas tendrán `pagos` y `ventas_diarias`?
+
+> Los nombres de los menús pueden variar un poco según la versión y el idioma de Power BI Desktop.
+
+### Paso 1 · Descargue los datos
+1. Instale Power BI Desktop si no lo tiene. Vea [Instalación y entorno de trabajo](../recursos/instalacion.md), que incluye las opciones para Mac.
+2. En la página principal de este repositorio en GitHub, pulse **Code → Download ZIP**.
+3. Descomprima el archivo (en Windows: clic derecho → **Extraer todo**). No abra los CSV desde dentro del ZIP.
+4. Ubique la carpeta `datos/demo_aurora/` dentro de la carpeta descomprimida. Contiene los seis archivos: `pagos`, `ventas_diarias`, `proveedores`, `tiendas`, `empleados` y `limites_aprobacion`.
+
+### Paso 2 · Prepare un archivo nuevo
+1. Abra Power BI Desktop, cree un **informe en blanco** y guárdelo como `aurora_equipoNN.pbix` (con el número de su equipo).
+2. Vaya a **Archivo → Opciones y configuración → Opciones → Archivo actual → Carga de datos** y desmarque **Detectar automáticamente nuevas relaciones después de cargar los datos**. Así las relaciones las crea usted y sabe por qué existe cada una.
+
+### Paso 3 · Abra el primer archivo
+1. **Inicio → Obtener datos → Texto o CSV** y elija `pagos.csv`.
+2. En la vista previa, revise **Origen del archivo: 65001: Unicode (UTF-8)** y **Delimitador: Coma**.
+3. Pulse **Transformar datos** (no *Cargar*). Se abre el Editor de Power Query.
+
+### Paso 4 · Agregue los otros cinco archivos
+En el Editor de Power Query, **Inicio → Nuevo origen → Texto o CSV**. Elija el archivo, revise la codificación y el delimitador y pulse **Aceptar**. Repita hasta tener las seis consultas.
+
+### Paso 5 · Cambie los nombres
+En el panel **Consultas**, clic derecho sobre cada una → **Cambiar nombre**:
+
+| Archivo | Nombre de la consulta |
+|---|---|
+| `pagos` | **fPagos** |
+| `ventas_diarias` | **fVentas** |
+| `proveedores` | **proveedores_crudo** |
+| `tiendas` | **dTiendas** |
+| `empleados` | **dEmpleados** |
+| `limites_aprobacion` | **dLimites** |
+
+El maestro de proveedores se llama `proveedores_crudo` porque todavía no está limpio. En V02 creará **dProveedores** a partir de él.
+
+### Paso 6 · Revise los encabezados y los tipos de dato
+1. Cada consulta debe mostrar los nombres de las columnas. Si aparecen `Column1`, `Column2`…, use **Inicio → Usar la primera fila como encabezado**.
+2. Para cambiar un tipo, pulse el icono que está a la izquierda del nombre de la columna. Si Power BI pregunta, elija **Reemplazar la actual**.
+
+| Consulta | Fecha | Número entero | Texto |
+|---|---|---|---|
+| fPagos | `fecha_factura`, `fecha_registro`, `fecha_aprobacion`, `fecha_pago` | `valor` | las demás |
+| fVentas | `fecha` | `ventas`, `tickets`, `devoluciones` | `id_tienda` |
+| proveedores_crudo | `fecha_creacion` | ninguna | las demás, incluidas `nit` y `cuenta_bancaria` |
+| dTiendas | `fecha_apertura` | `metros_cuadrados` | las demás |
+| dEmpleados | ninguna | ninguna | todas, incluida `cuenta_nomina` |
+| dLimites | ninguna | `limite_aprobacion` | `cargo` |
+
+El NIT y los números de cuenta son identificadores, no cantidades: déjelos como **Texto**. En `proveedores_crudo` verá ciudades mal escritas: no las corrija todavía.
+
+### Paso 7 · Cargue el modelo y revise
+1. **Inicio → Cerrar y aplicar**.
+2. En la vista **Modelo** deben aparecer las seis tablas sin líneas entre ellas. Si hay alguna relación, elimínela (clic derecho sobre la línea → **Eliminar**).
+3. Guarde el archivo.
+
+**Antes de seguir, compruebe:**
+- [ ] Hay seis tablas con los nombres del paso 5.
+- [ ] Las fechas son de tipo Fecha y los valores son números.
+- [ ] Las tildes se leen bien (por ejemplo, «Belén» en dTiendas). Si no, la codificación quedó mal: en Power Query, abra el paso **Origen** y elija UTF-8.
+
+Las relaciones se crean en cada verificación que las necesita. Si su Power BI usa punto y coma (`;`) como separador de argumentos, cámbielo en las fórmulas de esta guía.
 
 ## Tabla de verificaciones
 
@@ -53,9 +111,10 @@ En las clases de las unidades 1 a 4, el docente muestra los hechos de [Tiendas A
 
 **Pasos**
 
-1. Cargue los seis CSV con Obtener datos → Texto o CSV.
-2. En el Editor de Power Query, active Vista → Estadísticas de columna y lea «Recuento».
-3. Compare con la diapositiva siguiente.
+1. Cargue las seis tablas como indica la [Preparación](#preparación-una-sola-vez).
+2. Abra el Editor de Power Query (Inicio → Transformar datos), active Vista → «Perfil de columna» y, en la barra inferior, cambie el perfil a «todo el conjunto de datos»: por defecto solo mira las primeras 1.000 filas.
+3. En cada consulta, seleccione la primera columna y lea «Recuento» en las estadísticas de columna.
+4. Compare con la diapositiva siguiente.
 
 **Python** (celda V01 del cuaderno `verificacion_aurora.ipynb`)
 
@@ -79,7 +138,7 @@ for nombre, df in tablas.items():
 
 **Pasos**
 
-1. Cargue `proveedores.csv` y llame a la consulta **proveedores_crudo**; en el menú de la consulta desactive «Habilitar carga».
+1. En Power Query, tome la consulta **proveedores_crudo** que cargó en la preparación; clic derecho sobre ella y desactive «Habilitar carga».
 2. Cree una consulta nueva con **Referencia** a `proveedores_crudo` y llámela **dProveedores**.
 3. En `ciudad`: Transformar → Formato → minúsculas; Reemplazar valores «medellin» por «medellín» y «itagui» por «itagüí»; Formato → Poner en mayúscula cada palabra.
 4. Agregue la columna `nit_digitos`: Agregar columna → Columna personalizada con la fórmula de abajo.
@@ -122,7 +181,7 @@ print("NIT distintos (solo dígitos):", nit_digitos.nunique())
 
 **Pasos**
 
-1. En Power Query, sobre `pagos`: Agregar columna → Columna personalizada, tres veces, con las fórmulas de abajo.
+1. En Power Query, sobre **fPagos**: Agregar columna → Columna personalizada, tres veces, con las fórmulas de abajo.
 2. Asigne tipo de dato **Número entero** a `mismo_usuario` y `aprobacion_dia_no_habil`.
 3. Use «Transformar → Estadísticas → Suma» sobre cada columna, o cárguelas y súmelas en una tarjeta.
 
