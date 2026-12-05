@@ -33,7 +33,8 @@ Carpeta [`datos/integrador/`](../datos/README.md). Los datos son sintéticos y c
 | Entrega final | 7 (sábado) | Tablero con detección de anomalías + informe ejecutivo | 15% | [entrega_final.md](entrega_final.md) |
 
 ## Reglas generales
-- Formato de archivos: `Equipo<N>_<Entrega>.pbix` y `Equipo<N>_<Entrega>.pdf`.
+- Formato de archivos: `Equipo<N>_<Entrega>.pbix`, `Equipo<N>_<Entrega>.pdf` y `Equipo<N>_<Entrega>.ipynb`.
+- El `.ipynb` es el cuaderno de Python donde el equipo recalcula sus cifras con otra herramienta y las compara con Power BI. Debe ejecutarse de principio a fin sin errores, entregarse con los resultados visibles y no contener credenciales. La [guía del equipo](guia_del_equipo.md) explica su contenido, sección por sección.
 - El `.pbix` debe abrir con solo cambiar el parámetro `RutaDatos`.
 - Todo uso de IA generativa debe declararse en el anexo de la entrega.
 - Los datos son ficticios: **no** atribuya los hallazgos a entidades reales ni los umbrales del caso a normas reales.
