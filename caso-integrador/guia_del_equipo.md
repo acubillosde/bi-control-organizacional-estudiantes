@@ -454,6 +454,10 @@ Cree además **una consulta nueva** para un control adicional: por ejemplo, prov
 
    > Una regla sin incumplimientos no genera filas en `tExcepcionesCalidad`, así que no aparece en un gráfico por regla. Anote su conteo en cero en la tabla de perfilado del punto 2, para que se vea en la página de calidad.
 4. **Cuente los registros que incumplen cada regla** (una tarjeta o matriz por `regla`). Para cada una escriba una frase: ¿es un **error de calidad** (campo vacío, formato) o una **posible falla de control** (pago a un proveedor relacionado)? Si no puede decidirlo con los datos, márquela *por confirmar*.
+
+   **Cómo armar la tabla de perfilado y la de reglas** para mostrarlas en la página 1:
+   - *Perfilado:* *Inicio → Escribir datos*, una tabla `tPerfilado` con las columnas `tabla`, `columna`, `% válidos`, `% errores` y `% vacíos`, y una fila por cada columna clave que perfiló. Escriba los porcentajes que leyó en el perfil de columna.
+   - *Conteo por regla:* una segunda tabla `tReglas` con `regla`, `clasificación` (error de calidad, posible falla de control o por confirmar), `registros` (el conteo, aunque sea 0) y `tratamiento` (corregir, excluir o marcar). Esta es la tabla que ve el comité.
 5. **Decida el tratamiento de cada problema**: *corregir* (la corrección es obvia y verificable), *excluir* (el registro no se puede usar) o *marcar* (dejarlo, con una columna que lo señale). Anote el motivo. No borre registros en silencio.
 6. **Valide con otra herramienta.** Reproduzca con pandas (o Excel) el conteo de al menos tres reglas y compárelo con el de `tExcepcionesCalidad`. Si difieren, uno de los dos tiene un error de lógica: revíselo antes de seguir.
 
@@ -496,6 +500,8 @@ Cree además **una consulta nueva** para un control adicional: por ejemplo, prov
    | `dEmpleados[usuario_sistema]` | `fPagos[usuario_aprueba]` | Activa |
 
    La cartera (`fCreditos`) no se relaciona con los pagos: son procesos distintos y no tienen clave común. Por cada relación escriba **por qué** tiene esa cardinalidad y esa dirección.
+
+   **Cómo crear una relación:** abra la vista **Modelo** (tercer icono de la barra izquierda) y arrastre la columna de la dimensión (por ejemplo, `dProveedores[id_proveedor]`) sobre la columna del hecho (`fPagos[id_proveedor]`). Con doble clic sobre la línea se abre la ventana de la relación: confirme **Cardinalidad: Uno a varios**, **Dirección del filtro cruzado: Única** y la casilla **Activar esta relación** (desmárquela solo en la inactiva; la línea queda punteada). Si Power BI propone **Varios a varios**, hay valores repetidos en el lado «uno»: no acepte, revise por qué (por ejemplo, un *merge* del paso 3 que duplicó filas).
 4. **Marque `dCalendario` como tabla de fechas** (clic derecho sobre la tabla → *Marcar como tabla de fechas*, columna `fecha`).
 5. **Entienda la relación inactiva:** entre dos tablas solo una relación puede estar activa. La de `fecha_pago` es la activa; la de `fecha_aprobacion` queda inactiva y solo se usa dentro de una medida con `USERELATIONSHIP` (paso 6).
 6. **Compare lo pagado con lo presupuestado sin relacionar dos hechos.** `fPagos` y `fPresupuesto` no se relacionan entre sí: ambos se filtran por las dimensiones compartidas (`dCentrosCosto` y `dCalendario`).
@@ -529,6 +535,8 @@ Cree además **una consulta nueva** para un control adicional: por ejemplo, prov
 - **Contexto de fila y filtro:** dentro de un iterador (`SUMX`, `AVERAGEX`, `ADDCOLUMNS`) cada fila se evalúa por separado. Un `CALCULATE` dentro del iterador convierte esa fila en un filtro («transición de contexto»): así se cuenta por grupo.
 - **`USERELATIONSHIP`:** activa una relación inactiva solo dentro de una medida.
 
+**Cómo crear una medida:** en la vista **Informe** o **Datos**, seleccione la tabla `_Medidas` en el panel de campos → pestaña *Herramientas de tabla* (o *Herramientas de medida*) → **Nueva medida**. Se abre la barra de fórmulas: pegue el código completo (el nombre, el signo `=` y la fórmula) y pulse **Entrar**. Si marca un error en rojo, lea el mensaje: casi siempre es una coma que debe ser punto y coma, un nombre de columna mal escrito o una tabla que no existe. Cree **una medida a la vez** y compruébela en una tarjeta antes de pasar a la siguiente. Para una **tabla calculada** (como `dDigitos`), use *Inicio → Nueva tabla*.
+
 Las medidas de Benford, alertas y textos de alertas se escriben en los pasos 9 y 10; aquí van las de volumen, presupuesto, controles y cartera.
 
 ### 6.1 Volumen
@@ -541,6 +549,8 @@ N° pagos = COUNTROWS ( fPagos )
 Pago promedio = DIVIDE ( [Total pagado], [N° pagos] )
 
 N° proveedores activos = DISTINCTCOUNT ( fPagos[id_proveedor] )
+
+N° excepciones = COUNTROWS ( tExcepcionesCalidad )
 
 Total pagado mes anterior =
 CALCULATE ( [Total pagado], DATEADD ( dCalendario[fecha], -1, MONTH ) )
@@ -696,6 +706,20 @@ Si una medida no coincide con pandas, **no concluya que una de las dos «está b
    | Responsable | Un cargo, no una persona |
    | Frecuencia | Mensual, semanal… |
 
+   Ejemplo de **una** fila completa (los umbrales son ilustrativos: los suyos los fija y justifica su equipo):
+
+   | Campo | Valor |
+   |---|---|
+   | Perspectiva | Pagos |
+   | Objetivo de control | Que ningún pago lo registre y apruebe el mismo usuario |
+   | Indicador | `% pagos sin segregación` (KRI) |
+   | Fórmula | `DIVIDE ( [Pagos sin segregación], [N° pagos] )` |
+   | Verde / Ámbar / Rojo | 0 % / más de 0 % hasta 0,5 % / más de 0,5 % |
+   | Justificación | El control no admite excepciones: cualquier pago sin segregación debe revisarse |
+   | Responsable | Jefe de Tesorería |
+   | Frecuencia | Mensual |
+   | Si está en rojo | Se escala al comité de auditoría en el siguiente ciclo, con la lista de pagos |
+
 3. **Justifique cada umbral** con una frase: de dónde sale (tolerancia del control, comportamiento histórico, política). Los umbrales del caso son de una **política ficticia**, no de una norma real.
 4. Para cada KRI, escriba **qué debe pasar cuando está en rojo**: a quién se escala y en qué plazo.
 
@@ -718,6 +742,34 @@ Si una medida no coincide con pandas, **no concluya que una de las dos «está b
 | **2 · Resumen ejecutivo** | ¿Estamos dentro del apetito de riesgo? | De 4 a 6 tarjetas KPI/KRI con semáforo; línea de pagos por mes; titular dinámico |
 | **3 · Pagos y controles** | ¿Dónde fallan los controles de pago? | Matriz de prueba por centro de costo; barras por aprobador; línea de pagos por día con los días no hábiles resaltados; ejecución presupuestal |
 | **4 · Cartera** | ¿Cumple la cartera la política? | Cartera vencida por línea y municipio; créditos fuera de política; concentración; tasa de incumplimiento por asesor |
+
+### Receta visual por página
+
+Cada línea indica **qué visual** y **qué campos** poner. Las medidas son las de los pasos 6, 9 y 10; para las que aún no ha escrito, vuelva a esta página cuando las tenga.
+
+**Página 1 · Calidad de datos**
+- *Tarjetas:* `N° pagos` y `N° excepciones`.
+- *Barras horizontales:* eje `tExcepcionesCalidad[regla]`, valor `N° excepciones`.
+- *Tabla:* `tReglas` (regla, clasificación, registros, tratamiento).
+- *Tabla:* `tPerfilado`, con formato condicional en `% vacíos` y `% errores`.
+
+**Página 2 · Resumen ejecutivo**
+- *Tarjetas con semáforo (de 4 a 6):* `Total pagado`, `% pagos sin segregación`, `% pagos en día no hábil`, `Ejecución presupuestal %`, `Indicador de cartera vencida` y `% pagos con alerta`. Color de fondo por reglas con los umbrales de su matriz (*Formato → Valor de la celda / Color de fondo → Reglas*).
+- *Línea:* eje `dCalendario[anio_mes]`, valor `Total pagado` (tendencia mensual).
+- *Cuadro de texto* con el titular dinámico (*fx → Valor de campo*).
+
+**Página 3 · Pagos y controles**
+- *Matriz:* filas `dCentrosCosto[centro_costo]`; valores `Pagos sin segregación`, `Pagos en día no hábil`, `Pagos sobre límite de aprobación` y `Pagos en grupos duplicados`, con escala de color.
+- *Barras:* eje `dEmpleados[usuario_sistema]` (el aprobador), valor `Pagos sin segregación`, ordenadas de mayor a menor.
+- *Columnas por día:* eje `dCalendario[fecha]`, valores `N° pagos` y `Pagos en día no hábil` (los días no hábiles se distinguen del resto por el color de la segunda serie).
+- *Barras:* eje `dCentrosCosto[centro_costo]`, valor `Ejecución presupuestal %`. Los pagos de enero de 2026 no tienen presupuesto: filtre el año 2025 con el segmentador.
+
+**Página 4 · Cartera**
+- *Barras:* eje `fCreditos[linea]`, valores `Saldo cartera` y `Saldo vencido > 30 días`.
+- *Barras (las 10 primeras):* eje `fCreditos[municipio]`, valor `Indicador de cartera vencida`.
+- *Tarjetas:* `Créditos fuera de política`, `Créditos con calificación inconsistente`, `Concentración top 10 clientes`.
+- *Barras (las 10 primeras):* eje `fCreditos[id_asesor]`, valor `Tasa de incumplimiento 12m`.
+
 
 **Haga, en cada página:**
 1. **Escriba un titular que afirme una conclusión**, no un nombre. No «Gráfico de pagos», sino «El X % de los pagos se aprobó sin segregación de funciones» (con la cifra de su medida).
@@ -845,7 +897,11 @@ Titular Benford =
 
 Los rangos de la MAD son los de la tabla de arriba. **Verifique** `% observado Benford` contra `benford_resumen.csv` (la proporción observada de cada dígito) y la MAD con pandas.
 
-**Construya la gráfica:** columnas del observado y línea del esperado por `dDigitos[digito]`, y agregue un **segmentador por `fPagos[usuario_registra]`**. Revise a cada usuario y responda por escrito:
+**Construya la gráfica:**
+1. Inserte un **gráfico de columnas y líneas** (*Columnas agrupadas y de líneas*).
+2. *Eje X compartido:* `dDigitos[digito]`. *Eje Y de columnas:* `% observado Benford`. *Eje Y de líneas:* `% esperado Benford`.
+3. Agregue un **segmentador** con `fPagos[usuario_registra]` (*Segmentación de datos*, estilo lista). Sin selección, la gráfica muestra todos los pagos.
+4. Recorra los usuarios uno por uno. Para cada uno, anote el `N° pagos` (una tarjeta) y la `MAD Benford`. Revise a cada usuario y responda por escrito:
 - ¿Qué usuario se desvía de la distribución esperada?
 - ¿Con cuántos registros? (Con pocos registros, una desviación no es concluyente.)
 - ¿Es una señal o una prueba? ¿Qué más necesitaría para afirmarlo?
@@ -883,6 +939,21 @@ Construya la página con:
 ### 9.4 Regla propia y comparación
 
 1. **Diseñe y documente una regla propia** que no esté en las pruebas de `alertas_pagos.csv`. Por ejemplo, pagos del mismo valor a proveedores distintos el mismo día, o un proveedor cuyo único aprobador es siempre la misma persona. Escriba su enunciado, el riesgo que cubre y cuántos pagos marca.
+   **Ejemplo resuelto de cómo se escribe una regla** (la suya debe ser distinta): «pagos del mismo valor, el mismo día, a más de un proveedor». Se cuentan los pagos de cada pareja fecha–valor que involucra a varios proveedores:
+
+   ```dax
+   Pagos mismo valor y día, proveedores distintos =
+   SUMX (
+       ADDCOLUMNS (
+           SUMMARIZE ( fPagos, fPagos[fecha_pago], fPagos[valor] ),
+           "n_pagos", CALCULATE ( COUNTROWS ( fPagos ) ),
+           "n_prov", CALCULATE ( DISTINCTCOUNT ( fPagos[id_proveedor] ) )
+       ),
+       IF ( [n_prov] > 1, [n_pagos], 0 )
+   )
+   ```
+
+   La receta es siempre la misma: **(1)** defina el grupo (`SUMMARIZE`), **(2)** calcule una propiedad del grupo (`CALCULATE` dentro de `ADDCOLUMNS`), **(3)** sume solo los grupos que cumplen la condición (`SUMX` con `IF`). Si su regla es sobre una sola fila (por ejemplo, «el valor supera tres veces el promedio del proveedor»), es más simple: una columna de control en Power Query o una medida con `FILTER`.
 2. **Compare con `alertas_pagos.csv`.** Haga una tabla por prueba: cuántos pagos marca su regla, cuántos marca el archivo y cuántos tienen en común. **Explique las diferencias** (qué marca una y la otra no, y por qué).
 
 **Cómo sabe que está bien:**
@@ -916,8 +987,10 @@ Construya la página con:
    ```
 
    «Prioridad alta» son los pagos que alertan las **reglas** y además marca el **modelo**: dos fuentes independientes de evidencia.
-3. **Construya** la matriz prueba × centro de costo (con `tAlertas[prueba]` y `dCentrosCosto[centro_costo]`) y una **dispersión de `if_puntaje` frente a `valor`**.
-4. **Arme la tabla de los 10 pagos de prioridad alta.** Visual de tabla con `id_pago`, proveedor, valor, fechas, usuarios y `if_puntaje`, filtrado por el indicador de prioridad alta (un filtro de visual `if_anomalo = 1` y `n_alertas_reglas > 0`), ordenada por valor o por puntaje, con *N superiores* = 10.
+3. **Construya los visuales:**
+   - *Matriz prueba × centro de costo:* filas `tAlertas[prueba]`, columnas `dCentrosCosto[centro_costo]`, valor `Pagos con alerta`, con escala de color.
+   - *Dispersión:* detalle `fPagos[id_pago]`, eje X `fPagos[valor]` (suma), eje Y `fPagos[if_puntaje]` (promedio). Para destacar la prioridad alta, agregue `fPagos[if_anomalo]` en *Leyenda*.
+4. **Arme la tabla de los 10 pagos de prioridad alta.** Visual de **tabla** con `fPagos[id_pago]`, `dProveedores[razon_social]`, `fPagos[valor]`, `fPagos[fecha_pago]`, `fPagos[usuario_registra]`, `fPagos[usuario_aprueba]` y `fPagos[if_puntaje]`. En el panel *Filtros*, para este visual: `if_anomalo` es 1 y `n_alertas_reglas` es mayor que 0. Luego, en el filtro `id_pago`, elija *N superiores → Superiores 10 → Por valor* `fPagos[valor]` (suma).
 5. **Para tres de esos pagos**, escriba qué haría el auditor:
 
    | Pago | Procedimiento (qué revisaría) | Evidencia que pediría | Responsable de dársela |
@@ -1015,6 +1088,19 @@ Construya la página con:
 | **Efecto** | ¿Qué consecuencia tiene? | «Riesgo de pagos sin revisión independiente por $X» |
 | **Recomendación** | ¿Qué se debe hacer? | «Bloquear la combinación en el sistema; responsable, plazo e indicador» |
 
+**Ejemplo completo de un hallazgo** (con cifras ilustrativas entre corchetes: reemplácelas por las suyas):
+
+> **Hallazgo 1 · Pagos registrados y aprobados por el mismo usuario**
+> **Condición:** [N] pagos por $[X] M ([P] % del valor pagado en 2025) los registró y los aprobó el mismo usuario.
+> **Criterio:** la política de pagos exige que quien registra no apruebe, para que otra persona revise cada pago.
+> **Causa probable:** el sistema de pagos no impide que un usuario con ambos permisos ejecute las dos funciones. Por confirmar con Tecnología.
+> **Efecto:** riesgo de pagos sin revisión independiente por $[X] M; [N_u] usuarios concentran el [Q] % del valor.
+> **Recomendación:** bloquear la combinación en el sistema; revisar los [N] pagos con su soporte. Responsable: Jefe de Tesorería. Plazo: [fecha]. Indicador: `% pagos sin segregación` en verde.
+
+**Plantilla del resumen ejecutivo** (media página; escríbalo al final, con las cifras ya verificadas):
+
+> *Contexto:* el comité de auditoría pidió revisar los riesgos de pagos y cartera de COAGUA en 2025. *Qué hicimos:* analizamos [N] pagos y [M] créditos con [K] pruebas. *Qué encontramos:* (1) …; (2) …; (3) … *Qué significa:* …, con una certeza [alta/media/baja] porque … *Qué recomendamos:* … *Qué decisión pedimos:* …
+
 **Haga:**
 1. Escriba primero los hallazgos (sección 3), después el monitoreo y la hoja de ruta, y al final el resumen.
 2. **Verifique cada cifra contra el tablero.** Una cifra del informe que no coincide con el tablero resta credibilidad a todo el documento.
@@ -1083,3 +1169,38 @@ Revise con calma, entre dos personas del equipo: una abre el archivo y la otra m
 - Los datos son **ficticios**: no atribuya los hallazgos a entidades reales ni los umbrales a normas reales.
 - Use el **mínimo de datos personales** que necesite y justifique cada uno.
 - Todo uso de IA generativa debe quedar declarado en el anexo A.
+
+
+---
+
+## Apéndice A · Si algo no funciona
+
+| Síntoma | Causa probable | Qué hacer |
+|---|---|---|
+| *«Formula.Firewall: la consulta hace referencia a otras consultas…»* | Niveles de privacidad distintos entre orígenes | *Archivo → Opciones → Seguridad / Privacidad → Ignorar siempre los niveles de privacidad* (en el archivo actual) |
+| `fPagos` tiene más de 6.288 filas tras un *merge* | La clave de la tabla unida se repite | Cuente los valores repetidos de la clave en la otra tabla; deben ser únicos |
+| Una columna lógica sale toda en falso o toda nula | Tipos distintos al comparar (texto contra fecha) o clave que no cruza | Revise el icono de tipo en el encabezado; pruebe la comparación en 3 filas a mano |
+| Una medida da el mismo valor sin importar los filtros | Usó una columna calculada, o un `ALL` que quita los filtros | Conviértala en medida; revise que no quede un `ALL` sin querer |
+| Una medida devuelve «(En blanco)» | Ninguna fila cumple, o la relación no filtra | Pruebe con una tarjeta sin filtros; revise la dirección de la relación |
+| *«Se encontró una dependencia circular»* | Dos medidas o columnas se llaman entre sí | Reescriba una para que no dependa de la otra |
+| `DATEADD` da error | `dCalendario` no está marcada como tabla de fechas o tiene huecos | Márquela en la columna `fecha` |
+| `% observado Benford` suma más de 100 % | El denominador respeta el filtro del dígito | Revise `ALL ( dDigitos )` en el denominador |
+| Los totales por mes no coinciden con el total | Hay pagos fuera del calendario o sin fecha | Revise las fechas mínima y máxima de `fPagos` y `dCalendario` |
+| El `.pbix` no abre en otro equipo | `RutaDatos` apunta a su carpeta | Cámbiela en *Transformar datos → Administrar parámetros* |
+
+**Regla general:** cuando algo falle, **reduzca el problema**. Pruebe la columna o la medida con 3 filas que pueda calcular a mano; si coincide, el error está en el filtro, no en la fórmula.
+
+## Apéndice B · Glosario
+
+- **Anomalía:** un registro que se aparta de lo esperado y merece revisión. No es sinónimo de fraude.
+- **Apetito de riesgo:** cuánto riesgo está dispuesta a aceptar la organización antes de actuar.
+- **KPI / KRI:** indicador clave de desempeño / de riesgo. Un KRI avisa que un riesgo aumenta.
+- **Segregación de funciones:** que quien registra una operación no sea quien la aprueba.
+- **Falso positivo:** una alerta que resulta ser un caso legítimo.
+- **Señal frente a evidencia:** la señal indica dónde mirar; la evidencia permite afirmar algo y otra persona puede verificarla.
+- **Fraccionamiento:** dividir una operación en varias para quedar por debajo de un límite de aprobación.
+- **Tres líneas:** primera (operación), segunda (riesgos y cumplimiento), tercera (auditoría interna).
+- **COSO:** marco de control interno con cinco componentes: ambiente de control, evaluación de riesgos, actividades de control, información y comunicación, y supervisión.
+- **Hecho y dimensión:** tabla de eventos que se suman o cuentan, y tabla que describe por qué se cortan.
+- **ETL:** extraer, transformar y cargar los datos; en esta guía, Power Query.
+- **Isolation Forest:** modelo que puntúa qué tan fácil es aislar un registro del resto; un puntaje alto indica un registro raro, no una causa.
