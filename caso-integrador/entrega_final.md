@@ -62,6 +62,7 @@ Incorpore la retroalimentación del comité y entregue la versión final del tab
    4. **Diseño del monitoreo continuo:** indicador, umbral, frecuencia de actualización, responsable (primera, segunda o tercera línea) y escalamiento.
    5. **Hoja de ruta de madurez analítica** de COAGUA: 3 pasos, citando la lectura de cierre (L10).
    6. Anexo: declaración de uso de IA generativa y diccionario de medidas.
+3. **Cuaderno `.ipynb`** con las seis secciones del [cuaderno de la guía del equipo](guia_del_equipo.md#el-cuaderno-de-python-ipynb): controles de pagos, Benford global y por usuario, comparación con `alertas_pagos.csv`, su regla propia, cartera y la tabla de cuadre con el tablero. Debe ejecutarse de principio a fin sin errores y entregarse con los resultados visibles.
 
 ### Distribución sugerida del tiempo (8 h)
 | Tarea | Horas |

@@ -13,6 +13,7 @@ A partir del modelo del Avance 1 y de la matriz de indicadores trabajada en el S
    - Debe incluir al menos: 8 medidas DAX documentadas, una relación inactiva usada con `USERELATIONSHIP` y una información sobre herramientas (*tooltip*) o una obtención de detalles (*drillthrough*).
 2. **Nota ejecutiva** (PDF, máximo 2 páginas) con la estructura contexto → hallazgos (máximo 3, cuantificados) → implicación → recomendación preliminar.
 3. **Anexo:** matriz de indicadores (indicador, fórmula, umbral, responsable, frecuencia).
+4. **Cuaderno `.ipynb`** con las secciones 1, 2, 5 y 6 del [cuaderno de la guía del equipo](guia_del_equipo.md#el-cuaderno-de-python-ipynb): cifra de control, controles de pagos, cartera y tabla de cuadre entre el cuaderno y el tablero. Debe ejecutarse de principio a fin sin errores y entregarse con los resultados visibles.
 
 ## Distribución sugerida del tiempo (6 h)
 | Tarea | Horas |

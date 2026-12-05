@@ -16,6 +16,7 @@ Construya la base técnica del tablero de COAGUA: una canalización ETL reproduc
    - tabla de transformaciones: consulta, transformación, motivo y control que habilita;
    - hallazgos de calidad: qué problemas se encontraron y cómo se trataron (corregir, excluir o marcar);
    - **tres preguntas de control** que el modelo permite responder, con su respuesta preliminar.
+3. **Cuaderno `.ipynb`** con las secciones 1 y 2 del [cuaderno de la guía del equipo](guia_del_equipo.md#el-cuaderno-de-python-ipynb): la cifra de control y los controles de pagos recalculados con pandas. Debe ejecutarse de principio a fin sin errores y entregarse con los resultados visibles.
 
 ## Distribución sugerida del tiempo (3.5 h)
 El ETL y las columnas de control se construyen en el [T1](../unidad-1/actividades.md#t1) (5.5 h); aquí se parte de ese `.pbix`.
