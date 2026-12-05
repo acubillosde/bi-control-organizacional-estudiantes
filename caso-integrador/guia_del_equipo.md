@@ -9,7 +9,7 @@ Su equipo entrega **un solo entregable**, con dos archivos:
 
 Esta guía lo lleva de los datos crudos al informe final, en el orden en que se construye. Cada paso trae **qué hacer, el código de Power Query (M) o DAX cuando hace falta, cómo comprobar que quedó bien y qué errores evitar**. La guía **no dice qué anomalías hay ni cuántas**: eso lo descubre su equipo al ejecutar las pruebas y es lo que se evalúa.
 
-Antes de empezar, lea el [enunciado](README.md) y el [caso narrativo](caso_coagua.md).
+**Esta guía es autocontenida:** no necesita haber hecho ningún laboratorio ni práctica antes. Todo lo que usa (código, conceptos y listas de verificación) está aquí. Solo le pedimos que lea el [enunciado](README.md) y el [caso narrativo](caso_coagua.md), que cuentan la historia de COAGUA.
 
 > **Una regla para todos los pasos:** una alerta es una pregunta, no una acusación. Una señal no es una conclusión: para afirmar algo hace falta evidencia que otra persona pueda verificar.
 
@@ -17,12 +17,12 @@ Antes de empezar, lea el [enunciado](README.md) y el [caso narrativo](caso_coagu
 
 - El código es **un punto de partida que usted debe entender**, no para pegar sin leer. En la sustentación le preguntarán por qué una medida da lo que da.
 - Si su Power BI está en español y usa **punto y coma** como separador de argumentos, cambie las comas por `;` en las fórmulas DAX.
-- Los nombres de columnas y medidas son los de la [práctica 03](../practicas-powerbi/03_dax/README.md). Úselos tal cual.
+- Use **los nombres de columnas y medidas tal como aparecen**: así el informe de todos los equipos se puede comparar.
 - Después de cada bloque de código, **verifique el resultado** con la forma indicada (a mano, con pandas o con otra medida).
 
 ## Lo que necesita antes de empezar
 
-- **Power BI Desktop** ([instalación y entorno](../recursos/instalacion.md)) y, para validar cifras, el cuaderno de Python del [T0](../unidad-1/t0_exploracion_pagos.ipynb).
+- **Power BI Desktop** ([instalación y entorno](../recursos/instalacion.md)) y una herramienta para **validar cifras fuera de Power BI**: Excel o Python con pandas. Con ella calculará la *cifra de control* que se explica abajo.
 - Los **9 archivos** de [`datos/integrador/`](../datos/README.md#integrador). No los modifique: todos los equipos trabajan sobre los mismos datos.
 - Un **documento de equipo** donde irá guardando lo que escriba en cada paso: plan de datos, excepciones, diccionario, matriz. Con él armará los anexos al final.
 - Esta carpeta de trabajo:
@@ -51,6 +51,19 @@ Equipo<N>/
 | `politica_lineas_credito.csv` | 7 | Tope y rango de tasa de una línea de crédito |
 | `festivos.csv` | 89 | Un festivo de Colombia (2022–2026) |
 
+### Su cifra de control
+
+Antes de abrir Power BI, calcule con otra herramienta el número de filas y el valor total de `pagos.csv`. Esa **cifra de control** le dirá, más adelante, si su modelo está cargando bien los datos. Con Python:
+
+```python
+import pandas as pd
+p = pd.read_csv("datos/integrador/pagos.csv", dtype=str)
+p["valor"] = p["valor"].astype(int)
+print(len(p), p["valor"].sum())   # filas y valor total de pagos
+```
+
+Anótelas en su documento de equipo. En Excel basta con abrir el CSV y usar `CONTAR` y `SUMA` sobre `valor`.
+
 ---
 
 ## Paso 1 · Defina la pregunta, la anomalía y las reglas de calidad
@@ -77,7 +90,7 @@ Equipo<N>/
    | Validez | El número de factura tiene el formato estándar | Contar facturas que no cumplen el patrón |
    | Consistencia | La fecha de pago no es anterior a la de aprobación | Contar pagos con `fecha_pago < fecha_aprobacion` |
    | Oportunidad | El pago ocurre en un plazo razonable tras la factura | Distribución de días entre factura y pago |
-   | Exactitud | El total de pagos del modelo coincide con el del archivo fuente | Comparar con el T0 |
+   | Exactitud | El total de pagos del modelo coincide con el del archivo fuente | Comparar con la cifra de control |
 
 **Cómo sabe que está bien:** tiene al menos 6 reglas (una por dimensión) y cada una se puede ejecutar sobre los datos sin interpretar nada más.
 
@@ -91,12 +104,56 @@ Equipo<N>/
 
 **Objetivo:** cargar los datos de forma reproducible, con los tipos correctos, para que el archivo funcione en cualquier computador.
 
-**Haga**, con los pasos 1 a 4 de la [práctica 01](../practicas-powerbi/01_power_query/README.md) y el archivo [`consultas.m`](../practicas-powerbi/01_power_query/consultas.m):
+**Haga:**
 
 1. **Cree el archivo.** Power BI Desktop → informe en blanco → guárdelo como `Equipo<N>_Final.pbix`.
 2. **Cree el parámetro de ruta.** *Inicio → Transformar datos → Administrar parámetros → Nuevo*. Nombre `RutaDatos`, tipo Texto, valor la ruta de su carpeta `datos\` **terminada en `\`** (por ejemplo, `C:\Cursos\Equipo3\datos\`).
-3. **Cree `fnLeerCsv`, `dFestivos` y `dCalendario`** con los tres primeros bloques de `consultas.m` (consulta en blanco → *Editor avanzado* → pegar). El calendario cubre 2022–2026 y marca festivos y días hábiles.
-4. **Cree las demás consultas**, una por archivo, con el mismo patrón que `dFestivos`: leer con `fnLeerCsv` y asignar tipos. Decida si cada tabla es **hecho** o **dimensión**, nómbrela con el prefijo `f` o `d` y escriba en una línea por qué (nota [2 · Hechos, dimensiones y granularidad](../lecturas/notas_conceptuales/02_hechos_dimensiones_granularidad.md)).
+3. **Cree `fnLeerCsv`, `dFestivos` y `dCalendario`.** Cada una es una consulta en blanco (*Inicio → Nuevo origen → Consulta en blanco*): ábrala con *Editor avanzado*, borre lo que haya, pegue el código y póngale el nombre indicado en el comentario de la primera línea.
+
+   ```m
+   // fnLeerCsv  (función auxiliar: lee cualquier CSV de la carpeta de datos)
+   (rutaRelativa as text) as table =>
+   let
+       Origen = Csv.Document(
+           File.Contents(RutaDatos & rutaRelativa),
+           [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+       ),
+       Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true])
+   in
+       Encabezados
+   ```
+
+   ```m
+   // dFestivos
+   let
+       Origen = fnLeerCsv("integrador\festivos.csv"),
+       Tipos = Table.TransformColumnTypes(Origen, {{"fecha", type date}, {"festivo", type text}})
+   in
+       Tipos
+   ```
+
+   ```m
+   // dCalendario  (2022-2026: la cartera tiene desembolsos desde 2022 y algunos pagos de diciembre se ejecutan en enero de 2026)
+   let
+       Inicio = #date(2022, 1, 1),
+       Fin = #date(2026, 12, 31),
+       Fechas = List.Dates(Inicio, Duration.Days(Fin - Inicio) + 1, #duration(1, 0, 0, 0)),
+       Tabla = Table.FromList(Fechas, Splitter.SplitByNothing(), {"fecha"}),
+       Tipo = Table.TransformColumnTypes(Tabla, {{"fecha", type date}}),
+       Anio = Table.AddColumn(Tipo, "anio", each Date.Year([fecha]), Int64.Type),
+       Mes = Table.AddColumn(Anio, "mes", each Date.Month([fecha]), Int64.Type),
+       NombreMes = Table.AddColumn(Mes, "nombre_mes",
+           each Date.ToText([fecha], [Format = "MMM", Culture = "es-CO"]), type text),
+       AnioMes = Table.AddColumn(NombreMes, "anio_mes", each Date.ToText([fecha], [Format = "yyyy-MM"]), type text),
+       DiaSemana = Table.AddColumn(AnioMes, "dia_semana", each Date.DayOfWeek([fecha], Day.Monday) + 1, Int64.Type),
+       Festivo = Table.AddColumn(DiaSemana, "es_festivo", each List.Contains(dFestivos[fecha], [fecha]), type logical),
+       Habil = Table.AddColumn(Festivo, "es_habil", each [dia_semana] <= 5 and not [es_festivo], type logical)
+   in
+       Habil
+   ```
+
+   `fnLeerCsv` se escribe una sola vez y todas las tablas la reutilizan. El calendario marca cada fecha como festivo y como día hábil (lunes a viernes que no es festivo): la usará para detectar pagos en día no hábil.
+4. **Cree las demás consultas**, una por archivo, con el mismo patrón que `dFestivos`: leer con `fnLeerCsv` y asignar tipos. Decida si cada tabla es **hecho** o **dimensión**, nómbrela con el prefijo `f` o `d` y escriba en una línea por qué. Un **hecho** es una tabla de eventos que se suman o cuentan (un pago, un crédito, un presupuesto mensual); una **dimensión** describe por qué se corta un hecho (proveedor, empleado, centro de costo, calendario).
 
    Las dimensiones (cópielas cambiando el nombre de la consulta):
 
@@ -201,7 +258,7 @@ Equipo<N>/
 6. **Pruebe la reproducibilidad.** *Cerrar y aplicar*, guarde, copie la carpeta `datos` a otro sitio, cambie `RutaDatos` y pulse **Actualizar**. Debe cargar igual.
 
 **Cómo sabe que está bien:**
-- [ ] Los conteos coinciden con la tabla de arriba (6.288 pagos, 184 proveedores, 60 empleados, 3.200 créditos).
+- [ ] Los conteos coinciden con la tabla de arriba (6.288 pagos, 184 proveedores, 60 empleados, 3.200 créditos) y con su cifra de control.
 - [ ] Ninguna fecha aparece como texto ni con errores.
 - [ ] Las tildes se leen bien («Bogotá D.C.»). Si no, revise la codificación 65001 en `fnLeerCsv`.
 - [ ] El archivo abre en otra carpeta cambiando solo `RutaDatos`.
@@ -219,7 +276,7 @@ Equipo<N>/
 
 **Objetivo:** convertir cada riesgo en una columna que las medidas puedan contar. Cada columna se calcula en Power Query, **una vez**, y las medidas DAX solo las cuentan.
 
-**Haga**, con el paso 5 de la práctica 01. Edite cada consulta en el *Editor avanzado* y agregue los pasos nuevos **antes** del `in`, y cambie el `in` para que devuelva el último paso.
+**Haga:** edite cada consulta en el *Editor avanzado* y agregue los pasos nuevos **antes** del `in`, y cambie el `in` para que devuelva el último paso.
 
 ### 3.1 Columnas de `fPagos`
 
@@ -353,7 +410,7 @@ Cree además **una consulta nueva** para un control adicional: por ejemplo, prov
 
 **Objetivo:** medir qué tan limpios están los datos y dejar constancia de cada problema, sin esconderlo.
 
-**Haga**, con los pasos 6 y 7 de la práctica 01:
+**Haga:**
 
 1. **Perfile con todo el conjunto de datos.** En el Editor de Power Query: *Vista → Calidad de columna, Distribución de columnas y Perfil de columna*. Por defecto el perfilado mira solo las primeras 1.000 filas: en la barra de estado cámbielo a **«basado en todo el conjunto de datos»**.
 2. **Anote el resultado** en una tabla: para las columnas clave de cada tabla, el porcentaje de válidos, errores y vacíos. Capture la pantalla.
@@ -398,7 +455,7 @@ Cree además **una consulta nueva** para un control adicional: por ejemplo, prov
    > Una regla sin incumplimientos no genera filas en `tExcepcionesCalidad`, así que no aparece en un gráfico por regla. Anote su conteo en cero en la tabla de perfilado del punto 2, para que se vea en la página de calidad.
 4. **Cuente los registros que incumplen cada regla** (una tarjeta o matriz por `regla`). Para cada una escriba una frase: ¿es un **error de calidad** (campo vacío, formato) o una **posible falla de control** (pago a un proveedor relacionado)? Si no puede decidirlo con los datos, márquela *por confirmar*.
 5. **Decida el tratamiento de cada problema**: *corregir* (la corrección es obvia y verificable), *excluir* (el registro no se puede usar) o *marcar* (dejarlo, con una columna que lo señale). Anote el motivo. No borre registros en silencio.
-6. **Valide contra Python.** Reproduzca con pandas, en el cuaderno del T0, el conteo de al menos tres reglas y compárelo con el de `tExcepcionesCalidad`. Si difieren, uno de los dos tiene un error de lógica: revíselo antes de seguir.
+6. **Valide con otra herramienta.** Reproduzca con pandas (o Excel) el conteo de al menos tres reglas y compárelo con el de `tExcepcionesCalidad`. Si difieren, uno de los dos tiene un error de lógica: revíselo antes de seguir.
 
 **Cómo sabe que está bien:**
 - [ ] El perfilado es sobre todo el conjunto de datos, no sobre 1.000 filas.
@@ -416,7 +473,13 @@ Cree además **una consulta nueva** para un control adicional: por ejemplo, prov
 
 **Objetivo:** que los filtros viajen bien entre las tablas y que los totales cuadren.
 
-**Haga**, con las preguntas de la [práctica 02](../practicas-powerbi/02_modelo_datos/README.md) y las notas [4](../lecturas/notas_conceptuales/04_tipos_de_modelos.md) y [5](../lecturas/notas_conceptuales/05_claves_cardinalidad_relaciones.md):
+**Conceptos que necesita (un minuto):**
+- **Modelo estrella:** los hechos (`fPagos`, `fCreditos`, `fPresupuesto`) en el centro y las dimensiones alrededor. Los filtros viajan de la dimensión al hecho: al elegir un proveedor, solo quedan sus pagos.
+- **Cardinalidad «uno a varios»:** un registro de la dimensión (un proveedor) se relaciona con muchos del hecho (sus pagos). La columna del lado «uno» no puede repetirse.
+- **Dirección de filtro «única»:** el filtro va solo de la dimensión al hecho. «Ambas» puede crear ambigüedad y resultados incorrectos.
+- **Relación inactiva:** entre dos tablas solo una relación puede estar activa. La otra existe pero solo se usa cuando una medida la pide.
+
+**Haga:**
 
 1. **Desactive la detección automática de relaciones** (*Archivo → Opciones → Archivo actual → Carga de datos*), para que las relaciones las cree usted y sepa por qué existe cada una.
 2. **Cargue al modelo** `fPagos`, `fCreditos`, `fPresupuesto`, `dProveedores`, `dEmpleados`, `dCentrosCosto` y `dCalendario`. `dLimites` y `dPoliticaLineas` ya se usaron en Power Query para derivar columnas: puede dejarlas sin cargar o cargarlas sin relaciones. Escriba por qué.
@@ -437,17 +500,17 @@ Cree además **una consulta nueva** para un control adicional: por ejemplo, prov
 5. **Entienda la relación inactiva:** entre dos tablas solo una relación puede estar activa. La de `fecha_pago` es la activa; la de `fecha_aprobacion` queda inactiva y solo se usa dentro de una medida con `USERELATIONSHIP` (paso 6).
 6. **Compare lo pagado con lo presupuestado sin relacionar dos hechos.** `fPagos` y `fPresupuesto` no se relacionan entre sí: ambos se filtran por las dimensiones compartidas (`dCentrosCosto` y `dCalendario`).
 7. **Oculte** las claves foráneas de las tablas de hechos (clic derecho → *Ocultar en la vista de informes*) y cree la tabla de medidas: *Inicio → Escribir datos*, una tabla vacía, nombre `_Medidas`, *Cargar*.
-8. **Valide los totales.** En una tabla de Power BI muestre el número de pagos y el valor total, y compárelos con lo que obtuvo en el T0 y con el CSV. **Si no coinciden, no avance:** revise tipos, relaciones y filas duplicadas por los *merge* del paso 3.
+8. **Valide los totales.** En una tabla de Power BI muestre el número de pagos y el valor total, y compárelos con su cifra de control. **Si no coinciden, no avance:** revise tipos, relaciones y filas duplicadas por los *merge* del paso 3.
 9. **Capture la vista de modelo** para el anexo D.
 
 **Cómo sabe que está bien:**
 - [ ] El conteo de `fPagos` es 6.288. Si es mayor, algún *merge* del paso 3 duplicó filas (la clave de la tabla de la derecha no es única).
-- [ ] El total pagado coincide con el del T0.
+- [ ] El total pagado coincide con su cifra de control.
 - [ ] Al filtrar por un mes o un proveedor, los números cambian como espera.
 - [ ] No hay relaciones «Ambas» sin justificación escrita.
 
 **Errores frecuentes:**
-- Relacionar `fPagos` con `fCreditos`.
+- Relacionar `fPagos` con `fCreditos`: son procesos distintos y no tienen clave común.
 - Usar la jerarquía automática de fechas en lugar de `dCalendario`.
 - Calcular indicadores con columnas calculadas en lugar de medidas: no responden a los filtros del usuario.
 
@@ -457,9 +520,16 @@ Cree además **una consulta nueva** para un control adicional: por ejemplo, prov
 
 ## Paso 6 · Escriba las medidas DAX
 
-**Objetivo:** que cada pregunta de control tenga una medida verificada. Todas van en `_Medidas`, en las siete carpetas de [`medidas.dax`](../practicas-powerbi/03_dax/medidas.dax) (*Vista de modelo → seleccionar la medida → Carpeta para mostrar*). Apóyese en la nota [6 · DAX desde cero](../lecturas/notas_conceptuales/06_dax_desde_cero.md).
+**Objetivo:** que cada pregunta de control tenga una medida verificada. Todas van en `_Medidas`, organizadas en carpetas por tema (*Vista de modelo → seleccionar la medida → Carpeta para mostrar*): 1 Volumen, 2 Presupuesto, 3 Controles de pagos, 4 Benford, 5 Alertas, 6 Cartera y 7 Textos dinámicos.
 
-Las pruebas Benford, de alertas y de textos se escriben en los pasos 9 y 10; aquí van las cuatro primeras carpetas y las de cartera.
+**Cinco ideas de DAX que usa esta guía:**
+- **Medida vs. columna calculada:** una *medida* se recalcula con los filtros del informe (si elige un mes, cambia); una columna calculada se fija al cargar. Los indicadores deben ser medidas.
+- **`CALCULATE ( expresión, filtro )`:** calcula la expresión cambiando los filtros. Es la base de casi todo lo que sigue.
+- **`DIVIDE ( a, b )`:** divide y devuelve vacío, no error, si `b` es 0. Úsela siempre en lugar de `/`.
+- **Contexto de fila y filtro:** dentro de un iterador (`SUMX`, `AVERAGEX`, `ADDCOLUMNS`) cada fila se evalúa por separado. Un `CALCULATE` dentro del iterador convierte esa fila en un filtro («transición de contexto»): así se cuenta por grupo.
+- **`USERELATIONSHIP`:** activa una relación inactiva solo dentro de una medida.
+
+Las medidas de Benford, alertas y textos de alertas se escriben en los pasos 9 y 10; aquí van las de volumen, presupuesto, controles y cartera.
 
 ### 6.1 Volumen
 
@@ -590,7 +660,7 @@ Antes de usar una medida en un visual, **verifíquela contra otra fuente**:
 
 | Medida | Cómo verificarla |
 |---|---|
-| `N° pagos`, `Total pagado` | Contra el T0 y las filas del CSV |
+| `N° pagos`, `Total pagado` | Contra su cifra de control |
 | `% pagos sin segregación` | En pandas: `(p.usuario_registra == p.usuario_aprueba).sum()` |
 | `Pagos sobre límite de aprobación` | En pandas: una la tabla de pagos con empleados y límites, y compare valor con límite |
 | `Pagos en día no hábil` | En pandas: día de la semana ≥ 5 o fecha en `festivos.csv` |
@@ -640,7 +710,7 @@ Si una medida no coincide con pandas, **no concluya que una de las dos «está b
 
 ## Paso 8 · Construya las páginas 1 a 4 del tablero
 
-**Objetivo:** que un miembro del comité entienda el estado del control en un minuto. Guíese por la [práctica 04](../practicas-powerbi/04_dashboards/README.md).
+**Objetivo:** que un miembro del comité entienda el estado del control en un minuto.
 
 | Página | Pregunta que responde | Visuales sugeridos |
 |---|---|---|
@@ -672,7 +742,16 @@ FORMAT ( [Pagos sin segregación], "#,0" ) & " pagos ("
 
 **Y en el archivo:**
 - Agregue **texto alternativo** a los visuales clave (*Formato → General → Texto alternativo*).
-- Pase la **lista de verificación de la práctica 04** página por página.
+- Pase esta **lista de verificación** página por página:
+  - [ ] **Un mensaje por visual.** Si un visual necesita leyenda para entenderse, probablemente sobra información.
+  - [ ] **Gráfico según la tarea:** comparar → barras; tendencia → líneas; composición → barras apiladas al 100 % (evite los anillos de más de 3 categorías); relación → dispersión; detalle → tabla con formato condicional.
+  - [ ] **Color con significado:** gris para el contexto y un color de acento para lo que requiere atención. Rojo y verde solo en semáforos y siempre con texto o ícono (personas con daltonismo).
+  - [ ] **Ejes que empiezan en cero** en las barras, y escalas consistentes entre visuales comparables.
+  - [ ] **Sin efectos 3D, sombras ni decoración.**
+  - [ ] **Orden de lectura en Z:** lo más importante arriba a la izquierda.
+  - [ ] **Formato de números:** millones con separador («$ 1.234 M»), porcentajes con un decimal.
+  - [ ] **Interacción útil:** tooltips con el detalle del pago y drillthrough del proveedor a sus pagos.
+  - [ ] **Accesibilidad:** texto alternativo en los visuales clave y contraste suficiente.
 
 **Cómo sabe que está bien:** pida a alguien ajeno al equipo que mire cada página 30 segundos. Si no puede decirle la conclusión, rediseñe.
 
@@ -686,11 +765,11 @@ FORMAT ( [Pagos sin segregación], "#,0" ) & " pagos ("
 
 **Objetivo:** pasar de los controles simples a las pruebas que distinguen un error de una señal de fraude.
 
-**Haga**, con el [T4](../unidad-4/actividades.md#t4):
+**Haga:**
 
 ### 9.1 Cargue los resultados precalculados
 
-Copie en `datos/resultados/` los cuatro archivos que le entregó el docente: `alertas_pagos.csv`, `puntaje_pagos.csv`, `benford_resumen.csv` y `creditos_puntaje.csv` (ver la [carpeta de resultados](../datos/resultados/README.md)). **No los modifique.**
+Estos pasos usan cuatro archivos precalculados que entrega el docente por el aula virtual o en un *release* del repositorio: `alertas_pagos.csv`, `puntaje_pagos.csv`, `benford_resumen.csv` y `creditos_puntaje.csv`. Copie los cuatro en `datos/resultados/` y **no los modifique**. Si aún no los tiene, pídaselos al docente. Contienen: las alertas por pago y prueba, el puntaje de anomalía de cada pago, el conteo observado de Benford y el puntaje de riesgo de cada crédito.
 
 Cargue las alertas como una tabla nueva:
 
@@ -725,7 +804,15 @@ Cree la tabla de dígitos (*Modelado → Nueva tabla*) y relaciónela con `fPago
 dDigitos = SELECTCOLUMNS ( GENERATESERIES ( 1, 9, 1 ), "digito", [Value] )
 ```
 
-Relación: `dDigitos[digito]` (uno) → `fPagos[primer_digito]` (varios). Luego las medidas de la carpeta *Benford* (nota [7 · Ley de Benford](../lecturas/notas_conceptuales/07_ley_de_benford.md)):
+Relación: `dDigitos[digito]` (uno) → `fPagos[primer_digito]` (varios). **La ley de Benford en un minuto.** En muchos conjuntos de cifras financieras el primer dígito no es uniforme: el 1 aparece en cerca del 30 % de los casos y el 9 en menos del 5 %. Cuando un conjunto de pagos se aparta de esa distribución, señala **dónde mirar**, pero no prueba un fraude. Proporción esperada del primer dígito d: `log10(1 + 1/d)`.
+
+| Primer dígito | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| Esperado (%) | 30,1 | 17,6 | 12,5 | 9,7 | 7,9 | 6,7 | 5,8 | 5,1 | 4,6 |
+
+La **MAD** (desviación absoluta media) promedia la diferencia absoluta entre lo observado y lo esperado en los nueve dígitos. No depende del tamaño del conjunto. Rangos usuales para el primer dígito (Nigrini, 2012): 0,000 a 0,006 conformidad cercana; 0,006 a 0,012 aceptable; 0,012 a 0,015 marginal; más de 0,015 no conformidad. No aplica bien a números asignados (facturas, cédulas), a valores con topes de política, a precios fijos repetidos ni a conjuntos pequeños.
+
+Las medidas de la carpeta *Benford*:
 
 ```dax
 % observado Benford =
@@ -756,7 +843,7 @@ Titular Benford =
 "MAD de " & FORMAT ( [MAD Benford], "0.000" ) & ": " & LOWER ( [Conformidad Benford] )
 ```
 
-Los rangos de la MAD son los de la nota 7 (Nigrini, 2012). **Verifique** `% observado Benford` contra `benford_resumen.csv` (la proporción observada de cada dígito) y la MAD con pandas.
+Los rangos de la MAD son los de la tabla de arriba. **Verifique** `% observado Benford` contra `benford_resumen.csv` (la proporción observada de cada dígito) y la MAD con pandas.
 
 **Construya la gráfica:** columnas del observado y línea del esperado por `dDigitos[digito]`, y agregue un **segmentador por `fPagos[usuario_registra]`**. Revise a cada usuario y responda por escrito:
 - ¿Qué usuario se desvía de la distribución esperada?
@@ -876,7 +963,7 @@ Construya la página con:
 | 1 | **El mensaje en una frase:** la conclusión principal, no «vamos a presentar…» | 1 |
 | 2 | **Alcance:** población, periodo y pruebas realizadas | 1 |
 | 3 | **Hallazgos priorizados por riesgo,** con cantidad y valor en pesos | 3 |
-| 4 | **Causa probable y control que falló,** según el componente de COSO | 1 |
+| 4 | **Causa probable y control que falló,** según el componente de COSO (ambiente de control, evaluación de riesgos, actividades de control, información y comunicación, o supervisión) | 1 |
 | 5 | **Recomendaciones** con responsable, plazo e indicador de seguimiento | 1 |
 | 6 | **Decisión que solicita al comité** | 1 |
 
@@ -915,8 +1002,8 @@ Construya la página con:
 | 1 | **Resumen ejecutivo** (media página) | Contexto en una frase, máximo tres hallazgos cuantificados, la implicación y la recomendación. Debe leerse en 3 minutos |
 | 2 | **Alcance y metodología** | Población (6.288 pagos de 2025 y 3.200 créditos), periodo, pruebas realizadas y limitaciones. Su definición de «anomalía», la estrategia que siguió (reglas primero, modelo primero o híbrida) y cómo trató los problemas de calidad |
 | 3 | **Hallazgos priorizados** | Por cada hallazgo, **condición, criterio, causa, efecto (cantidad y valor) y recomendación** |
-| 4 | **Diseño del monitoreo continuo** | Indicador, umbral, frecuencia de actualización, responsable (primera, segunda o tercera línea) y escalamiento |
-| 5 | **Hoja de ruta de madurez analítica** | Tres pasos para COAGUA, **citando la lectura de cierre (L10)** |
+| 4 | **Diseño del monitoreo continuo** | Indicador, umbral, frecuencia de actualización, responsable y escalamiento. Responsable según las tres líneas: primera (quienes operan el proceso), segunda (riesgos y cumplimiento) o tercera (auditoría interna) |
+| 5 | **Hoja de ruta de madurez analítica** | Tres pasos para COAGUA, **citando la lectura de cierre del curso** |
 
 **Cómo escribir cada hallazgo** (el esquema de auditoría):
 
@@ -933,7 +1020,7 @@ Construya la página con:
 2. **Verifique cada cifra contra el tablero.** Una cifra del informe que no coincide con el tablero resta credibilidad a todo el documento.
 3. **Distinga señal de evidencia.** Escriba «el análisis sugiere» o «amerita revisión», no «se defraudó». Reconozca los falsos positivos y declare las limitaciones (qué no pudo verificar con estos datos).
 4. En el **monitoreo**, responda a quién revisa el tablero, cada cuánto y qué pasa cuando un indicador está en rojo (a quién se escala y en qué plazo). Parta de la matriz del paso 7.
-5. En la **hoja de ruta**, proponga tres pasos concretos de madurez y cite la lectura **L10** como sustento.
+5. En la **hoja de ruta**, proponga tres pasos concretos de madurez y cite la lectura de cierre del curso como sustento.
 6. **Pida a alguien ajeno al equipo** que lea el resumen ejecutivo. Si no entiende qué debe decidir, reescríbalo.
 
 **Cómo sabe que está bien:**
@@ -941,7 +1028,7 @@ Construya la página con:
 - [ ] Cada hallazgo tiene condición, criterio, causa, efecto y recomendación.
 - [ ] Cada cifra coincide con el tablero.
 - [ ] El monitoreo dice quién, cada cuánto y qué hacer en rojo.
-- [ ] La hoja de ruta cita la L10.
+- [ ] La hoja de ruta cita la lectura de cierre del curso.
 
 **Resultado:** el cuerpo del informe en PDF.
 
@@ -974,7 +1061,7 @@ Revise con calma, entre dos personas del equipo: una abre el archivo y la otra m
 - [ ] Abre en otra carpeta cambiando solo `RutaDatos`, y **Actualizar** carga sin errores.
 - [ ] No contiene credenciales ni rutas personales dentro de las consultas.
 - [ ] Tiene las 9 consultas, al menos 3 columnas de control propias, `dCalendario` marcada como tabla de fechas y una relación inactiva usada con `USERELATIONSHIP`.
-- [ ] `N° pagos` es 6.288 y el total pagado coincide con el del T0.
+- [ ] `N° pagos` es 6.288 y el total pagado coincide con su cifra de control.
 - [ ] Tiene las 6 páginas: Calidad de datos, Resumen ejecutivo, Pagos y controles, Cartera, Analítica forense y Priorización.
 - [ ] Cada página tiene un titular que concluye, un segmentador de fecha y una nota de fuente.
 - [ ] Hay al menos un tooltip o un drillthrough.
@@ -985,7 +1072,7 @@ Revise con calma, entre dos personas del equipo: una abre el archivo y la otra m
 - [ ] Cada hallazgo tiene condición, criterio, causa, efecto y recomendación.
 - [ ] Cada cifra coincide con el tablero.
 - [ ] El monitoreo dice quién revisa, cada cuánto y qué pasa cuando un indicador está en rojo.
-- [ ] La hoja de ruta cita la lectura L10.
+- [ ] La hoja de ruta cita la lectura de cierre del curso.
 - [ ] Los anexos A, B, C y D están completos.
 
 **La entrega:**
