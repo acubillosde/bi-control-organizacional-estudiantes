@@ -1,11 +1,12 @@
 # Guía de principio a fin para resolver el caso COAGUA
 
-Su equipo entrega **un solo entregable**, con dos archivos:
+Su equipo entrega **un solo entregable**, con tres archivos:
 
 | Archivo | Qué es |
 |---|---|
 | `Equipo<N>_Final.pbix` | El tablero de control interno, con 6 páginas |
 | `Equipo<N>_Final.pdf` | El informe ejecutivo para el comité, con sus anexos |
+| `Equipo<N>_Final.ipynb` | El cuaderno de Python con la validación independiente de sus cifras: controles, Benford y cartera |
 
 Esta guía lo lleva de los datos crudos al informe final, en el orden en que se construye. Cada paso trae **qué hacer, el código de Power Query (M) o DAX cuando hace falta, cómo comprobar que quedó bien y qué errores evitar**. La guía **no dice qué anomalías hay ni cuántas**: eso lo descubre su equipo al ejecutar las pruebas y es lo que se evalúa.
 
@@ -22,7 +23,7 @@ Esta guía lo lleva de los datos crudos al informe final, en el orden en que se 
 
 ## Lo que necesita antes de empezar
 
-- **Power BI Desktop** ([instalación y entorno](../recursos/instalacion.md)) y una herramienta para **validar cifras fuera de Power BI**: Excel o Python con pandas. Con ella calculará la *cifra de control* que se explica abajo.
+- **Power BI Desktop** ([instalación y entorno](../recursos/instalacion.md)) y **Python con pandas** para el cuaderno que también se entrega: en Jupyter, en VS Code o en Google Colab (gratis, sin instalar nada).
 - Los **9 archivos** de [`datos/integrador/`](../datos/README.md#integrador). No los modifique: todos los equipos trabajan sobre los mismos datos.
 - Un **documento de equipo** donde irá guardando lo que escriba en cada paso: plan de datos, excepciones, diccionario, matriz. Con él armará los anexos al final.
 - Esta carpeta de trabajo:
@@ -33,6 +34,7 @@ Equipo<N>/
 │   ├── integrador/     ← los 9 CSV
 │   └── resultados/     ← los 4 archivos precalculados (se reciben más adelante)
 ├── Equipo<N>_Final.pbix
+├── Equipo<N>_Final.ipynb  ← cuaderno de Python
 ├── documentos/         ← plan de datos, diccionario, matriz, borrador del informe
 └── capturas/           ← vista de modelo, perfilado, páginas del tablero
 ```
@@ -51,18 +53,186 @@ Equipo<N>/
 | `politica_lineas_credito.csv` | 7 | Tope y rango de tasa de una línea de crédito |
 | `festivos.csv` | 89 | Un festivo de Colombia (2022–2026) |
 
-### Su cifra de control
+---
 
-Antes de abrir Power BI, calcule con otra herramienta el número de filas y el valor total de `pagos.csv`. Esa **cifra de control** le dirá, más adelante, si su modelo está cargando bien los datos. Con Python:
+## El cuaderno de Python (`.ipynb`)
+
+**Para qué sirve.** Power BI calcula sus indicadores; el cuaderno los **vuelve a calcular con otra herramienta** y los compara. Si las dos cifras coinciden, usted puede confiar en el modelo; si no, hay un error por encontrar. Además, el cuaderno es una prueba **reproducible**: quien lo ejecute obtiene sus mismos números.
+
+**Cómo crearlo.**
+- *Google Colab:* entre a colab.research.google.com → **Cuaderno nuevo**. En el panel de archivos (icono de carpeta) arrastre su carpeta `datos` completa. Al terminar: *Archivo → Descargar → Descargar .ipynb*.
+- *Jupyter o VS Code:* cree `Equipo<N>_Final.ipynb` en la carpeta de trabajo, junto a `datos/`.
+
+**Reglas del cuaderno** (se revisan al calificar):
+- Debe ejecutarse **de principio a fin sin errores** (*Reiniciar y ejecutar todo*), con rutas relativas como `datos/integrador/`.
+- Debe entregarse **con los resultados visibles** (guarde el archivo después de ejecutarlo).
+- Cada sección empieza con una celda de texto que dice **qué se calcula y por qué**, y termina con una celda de texto con la **conclusión en una frase**.
+- No contiene credenciales ni rutas personales.
+
+Se construye por secciones, a medida que avanza la guía. Las celdas de abajo son el punto de partida de cada sección; **léalas y entiéndalas**, porque en la sustentación le preguntarán por ellas.
+
+### Sección 1 · Carga y cifra de control
+
+La **cifra de control** es el número de filas y el valor total de los pagos. Más adelante la comparará con Power BI.
 
 ```python
 import pandas as pd
-p = pd.read_csv("datos/integrador/pagos.csv", dtype=str)
-p["valor"] = p["valor"].astype(int)
-print(len(p), p["valor"].sum())   # filas y valor total de pagos
+import numpy as np
+
+RUTA = "datos/integrador/"
+pagos = pd.read_csv(RUTA + "pagos.csv", dtype=str)
+prov  = pd.read_csv(RUTA + "proveedores.csv", dtype=str)
+emp   = pd.read_csv(RUTA + "empleados.csv", dtype=str)
+lim   = pd.read_csv(RUTA + "limites_aprobacion.csv")
+fest  = pd.read_csv(RUTA + "festivos.csv")
+cred  = pd.read_csv(RUTA + "creditos.csv")
+pol   = pd.read_csv(RUTA + "politica_lineas_credito.csv")
+
+pagos["valor"] = pagos["valor"].astype(int)
+for c in ["fecha_factura", "fecha_registro", "fecha_aprobacion", "fecha_pago"]:
+    pagos[c] = pd.to_datetime(pagos[c])
+
+print("Filas:", len(pagos), "| Valor total:", pagos["valor"].sum())   # su cifra de control
 ```
 
-Anótelas en su documento de equipo. En Excel basta con abrir el CSV y usar `CONTAR` y `SUMA` sobre `valor`.
+Anote esas dos cifras: las usará en los pasos 2 y 5. (`dtype=str` evita que los identificadores y las cuentas pierdan ceros iniciales.)
+
+### Sección 2 · Controles de pagos
+
+Esta sección reproduce en pandas los controles que en Power BI son columnas y medidas (pasos 3 y 6). Cada línea del cuaderno equivale a una columna de control.
+
+```python
+pagos["factura_normalizada"] = pagos["numero_factura"].str.upper().str.replace(r"[^A-Z0-9]", "", regex=True)
+pagos["primer_digito"] = pagos["valor"].astype(str).str[0].astype(int)
+pagos["mismo_usuario"] = pagos["usuario_registra"] == pagos["usuario_aprueba"]
+
+cargo  = emp.set_index("usuario_sistema")["cargo"]
+limite = lim.set_index("cargo")["limite_aprobacion"]
+pagos["limite_aprobador"] = pagos["usuario_aprueba"].map(cargo).map(limite)
+pagos["sobre_limite"] = pagos["valor"] > pagos["limite_aprobador"]
+
+pagos["monto_redondo"] = pagos["valor"] % 1_000_000 == 0
+
+festivos = set(pd.to_datetime(fest["fecha"]))
+pagos["dia_no_habil"] = (pagos["fecha_pago"].dt.dayofweek >= 5) | pagos["fecha_pago"].isin(festivos)
+pagos["antes_aprobacion"] = pagos["fecha_pago"] < pagos["fecha_aprobacion"]
+
+claves = ["id_proveedor", "factura_normalizada", "valor"]
+pagos["en_grupo_duplicado"] = pagos.groupby(claves)["id_pago"].transform("size") > 1
+
+prov["cuenta_de_empleado"] = prov["cuenta_bancaria"].isin(set(emp["cuenta_bancaria"]))
+pagos = pagos.merge(prov[["id_proveedor", "cuenta_de_empleado"]], on="id_proveedor", how="left")
+assert len(pagos) == 6288          # el merge no debe duplicar filas
+
+grupos = pagos.groupby(claves).size().reset_index(name="n")
+valor_duplicado = ((grupos["n"] - 1) * grupos["valor"]).sum()   # solo lo que sobra de cada grupo
+
+resumen_pagos = pd.Series({
+    "Pagos sin segregación": pagos["mismo_usuario"].sum(),
+    "Pagos sobre límite de aprobación": pagos["sobre_limite"].sum(),
+    "Pagos en día no hábil": pagos["dia_no_habil"].sum(),
+    "Pagos antes de aprobación": pagos["antes_aprobacion"].sum(),
+    "Pagos en grupos duplicados": pagos["en_grupo_duplicado"].sum(),
+    "Valor potencialmente duplicado": valor_duplicado,
+    "Pagos a proveedores con cuenta de empleado": pagos["cuenta_de_empleado"].sum(),
+    "Pagos con monto redondo": pagos["monto_redondo"].sum(),
+})
+resumen_pagos
+```
+
+Después, en esta misma sección, agregue **el conteo de cada regla de calidad del paso 1** y de **sus columnas de control propias** (paso 3).
+
+### Sección 3 · Benford, global y por usuario
+
+```python
+esperado = pd.Series({d: np.log10(1 + 1 / d) for d in range(1, 10)})
+
+def mad(digitos):
+    observado = digitos.value_counts(normalize=True).reindex(range(1, 10), fill_value=0)
+    return (observado - esperado).abs().mean()
+
+mad_global = mad(pagos["primer_digito"])
+por_usuario = (pagos.groupby("usuario_registra")["primer_digito"]
+                    .agg(n="size", MAD=mad).reset_index()
+                    .sort_values("MAD", ascending=False))
+print("MAD global:", round(mad_global, 4))
+por_usuario.head(10)
+```
+
+Complete la sección con **una gráfica** (observado frente a esperado) para el conjunto completo y para el usuario que usted considere. Escriba qué usuarios se desvían, **con cuántos registros** y por qué esa desviación no es concluyente por sí sola (observe la columna `n`).
+
+### Sección 4 · Comparación con `alertas_pagos.csv` y regla propia
+
+Cuando el docente le entregue los resultados precalculados (paso 9), compare sus pruebas con las del archivo:
+
+```python
+alertas = pd.read_csv("datos/resultados/alertas_pagos.csv")
+mias = {
+    "Segregación de funciones": pagos["mismo_usuario"],
+    "Aprobación sobre el límite": pagos["sobre_limite"],
+    "Pago en día no hábil": pagos["dia_no_habil"],
+    "Pago antes de aprobación": pagos["antes_aprobacion"],
+}
+filas = []
+for prueba, marca in mias.items():
+    propios = set(pagos.loc[marca, "id_pago"])
+    archivo = set(alertas.loc[alertas["prueba"] == prueba, "id_pago"])
+    filas.append((prueba, len(propios), len(archivo), len(propios & archivo)))
+pd.DataFrame(filas, columns=["prueba", "pagos propios", "pagos del archivo", "en común"])
+```
+
+Aquí también va **su regla propia** (paso 9.4) programada en pandas, con su conteo, y la lista de pagos que marca. Para las pruebas del archivo que usted no reprodujo (revise los nombres de `alertas["prueba"].unique()`), explique en una celda de texto qué mide cada una.
+
+### Sección 5 · Cartera
+
+```python
+cred["dias_mora"] = cred["dias_mora"].astype(int)
+
+# Política ficticia: A 0-30 días, B 31-60, C 61-90, D 91-180, E más de 180
+esperada = pd.cut(cred["dias_mora"], [-1, 30, 60, 90, 180, np.inf], labels=list("ABCDE")).astype(str)
+inconsistentes = (esperada != cred["calificacion"]).sum()
+
+m = cred.merge(pol, on="linea")
+fuera_de_politica = ((m["monto_desembolsado"] > m["monto_maximo"]) |
+                     (m["tasa_ea"] < m["tasa_min_ea"]) | (m["tasa_ea"] > m["tasa_max_ea"])).sum()
+
+saldo = cred["saldo_capital"].sum()
+cartera_vencida = cred.loc[cred["dias_mora"] > 30, "saldo_capital"].sum() / saldo
+top10 = cred.groupby("id_cliente")["saldo_capital"].sum().nlargest(10).sum() / saldo
+
+resumen_cartera = pd.Series({
+    "Créditos con calificación inconsistente": inconsistentes,
+    "Créditos fuera de política": fuera_de_politica,
+    "Indicador de cartera vencida": cartera_vencida,
+    "Concentración top 10 clientes": top10,
+})
+resumen_cartera
+```
+
+### Sección 6 · Cuadre con Power BI
+
+Al final, una tabla que pone lado a lado lo que calculó en Python y lo que muestra su tablero:
+
+```python
+cuadre = pd.DataFrame({
+    "indicador": ["N° pagos", "Total pagado", "Pagos sin segregación", "Pagos sobre límite de aprobación",
+                  "Pagos en día no hábil", "Pagos en grupos duplicados", "Indicador de cartera vencida"],
+    "python":    [len(pagos), pagos["valor"].sum(), resumen_pagos["Pagos sin segregación"],
+                  resumen_pagos["Pagos sobre límite de aprobación"], resumen_pagos["Pagos en día no hábil"],
+                  resumen_pagos["Pagos en grupos duplicados"], cartera_vencida],
+    "power_bi":  [None] * 7,          # escriba aquí lo que muestra su tablero
+})
+cuadre["coincide"] = cuadre["python"].round(4) == cuadre["power_bi"]
+cuadre
+```
+
+Cambie `[None] * 7` por los valores de su tablero, y **agregue una fila por cada medida** que quiera verificar. Si alguna fila no coincide, no entregue: encuentre la causa.
+
+**Cómo sabe que el cuaderno está bien:**
+- [ ] Se ejecuta completo, de principio a fin, sin errores.
+- [ ] La sección 6 muestra que cada indicador coincide con Power BI.
+- [ ] Cada sección tiene su texto de qué se calcula y su conclusión.
+- [ ] Tiene su regla propia y el conteo de sus columnas propias.
 
 ---
 
@@ -459,7 +629,7 @@ Cree además **una consulta nueva** para un control adicional: por ejemplo, prov
    - *Perfilado:* *Inicio → Escribir datos*, una tabla `tPerfilado` con las columnas `tabla`, `columna`, `% válidos`, `% errores` y `% vacíos`, y una fila por cada columna clave que perfiló. Escriba los porcentajes que leyó en el perfil de columna.
    - *Conteo por regla:* una segunda tabla `tReglas` con `regla`, `clasificación` (error de calidad, posible falla de control o por confirmar), `registros` (el conteo, aunque sea 0) y `tratamiento` (corregir, excluir o marcar). Esta es la tabla que ve el comité.
 5. **Decida el tratamiento de cada problema**: *corregir* (la corrección es obvia y verificable), *excluir* (el registro no se puede usar) o *marcar* (dejarlo, con una columna que lo señale). Anote el motivo. No borre registros en silencio.
-6. **Valide con otra herramienta.** Reproduzca con pandas (o Excel) el conteo de al menos tres reglas y compárelo con el de `tExcepcionesCalidad`. Si difieren, uno de los dos tiene un error de lógica: revíselo antes de seguir.
+6. **Valide con el cuaderno.** Reproduzca con pandas, en la sección 2 del cuaderno, el conteo de al menos tres reglas y compárelo con el de `tExcepcionesCalidad`. Si difieren, uno de los dos tiene un error de lógica: revíselo antes de seguir.
 
 **Cómo sabe que está bien:**
 - [ ] El perfilado es sobre todo el conjunto de datos, no sobre 1.000 filas.
@@ -468,6 +638,8 @@ Cree además **una consulta nueva** para un control adicional: por ejemplo, prov
 - [ ] Tres conteos coinciden con los de pandas.
 
 **Error frecuente:** corregir todo sin registrarlo. Si «arregla» un dato que era una señal de fraude, el hallazgo desaparece. Ante la duda, **marque**, no corrija.
+
+**Cuaderno:** agregue en la sección 2 el conteo de cada regla.
 
 **Resultado:** `tExcepcionesCalidad` y la lista de problemas de calidad con su tratamiento (irá en el anexo D).
 
@@ -683,6 +855,8 @@ Si una medida no coincide con pandas, **no concluya que una de las dos «está b
 - Una medida que **no cambia** al filtrar un mes: usted usó `ALL` sin querer o escribió una columna calculada.
 - Dividir con `/` en lugar de `DIVIDE`.
 - Sumar el valor de un grupo duplicado completo en lugar de lo que sobra.
+
+**Cuaderno:** complete las secciones 2, 5 y 6; las comparaciones de la tabla de arriba se hacen allí.
 
 **Resultado:** medidas verificadas, en `_Medidas`, organizadas por carpeta.
 
@@ -965,6 +1139,8 @@ Construya la página con:
 
 **Error frecuente:** concluir «fraude» por una desviación de Benford. Benford es una **señal** que orienta dónde mirar; confirmarla exige evidencia adicional (facturas, soportes, entrevista).
 
+**Cuaderno:** complete las secciones 3 y 4.
+
 **Resultado:** la página **Analítica forense**.
 
 ---
@@ -1153,6 +1329,12 @@ Revise con calma, entre dos personas del equipo: una abre el archivo y la otra m
 - [ ] Hay al menos un tooltip o un drillthrough.
 - [ ] El tablero incorpora la retroalimentación del comité.
 
+**El cuaderno `.ipynb`:**
+- [ ] Se ejecuta de principio a fin sin errores y está guardado con los resultados visibles.
+- [ ] Tiene las 6 secciones, cada una con su texto de qué se calcula y su conclusión.
+- [ ] La sección 6 muestra que los indicadores coinciden con Power BI.
+- [ ] No contiene credenciales ni rutas personales.
+
 **El PDF:**
 - [ ] El informe no pasa de 6 páginas, sin contar los anexos.
 - [ ] Cada hallazgo tiene condición, criterio, causa, efecto y recomendación.
@@ -1162,7 +1344,7 @@ Revise con calma, entre dos personas del equipo: una abre el archivo y la otra m
 - [ ] Los anexos A, B, C y D están completos.
 
 **La entrega:**
-- [ ] Los archivos se llaman `Equipo<N>_Final.pbix` y `Equipo<N>_Final.pdf`.
+- [ ] Los archivos se llaman `Equipo<N>_Final.pbix`, `Equipo<N>_Final.pdf` y `Equipo<N>_Final.ipynb`.
 - [ ] Los entrega por el canal que indique el docente, **antes de la fecha límite**.
 
 **Recuerde:**
