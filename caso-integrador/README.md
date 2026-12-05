@@ -21,6 +21,8 @@ El comité contrató a su equipo (consultores de analítica para el control) par
 ## Datos
 Carpeta [`datos/integrador/`](../datos/README.md). Los datos son sintéticos y contienen irregularidades que el equipo debe descubrir. **No se le dirá cuántas ni de qué tipo.**
 
+> **Guía paso a paso:** para construir el entregable de principio a fin, con el código de Power Query y DAX, siga la [guía del equipo](guia_del_equipo.md).
+
 ## Entregas
 
 | Entrega | Semana | Contenido | Peso | Enunciado |

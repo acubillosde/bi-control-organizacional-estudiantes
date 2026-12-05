@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-05 · Guía del equipo para el caso COAGUA
+
+- Nueva [guía del equipo](caso-integrador/guia_del_equipo.md): 13 pasos para construir el entregable de principio a fin, con el código de Power Query y DAX, la verificación de cada medida y el informe con sus anexos. No indica cuántas anomalías hay ni cuáles son.
+- El [enunciado del caso](caso-integrador/README.md) la enlaza. Las tablas de avances y pesos de ese enunciado no cambian.
+
 ## 2026-11-28 · Guía de Aurora: preparación paso a paso
 
 - La [guía de verificación de Aurora](casos/verificacion_aurora.md) explica en siete pasos la descarga y la carga de los seis CSV en Power BI, con los nombres de las consultas, los tipos de dato y una lista de comprobación.
