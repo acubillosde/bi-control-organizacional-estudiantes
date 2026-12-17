@@ -44,6 +44,8 @@ El correo de Andrés Mejía trae tres números para «el pago del mes». Este m�
 2. **Contraste con Python.** Abra el [cuaderno de verificaciones](../casos/verificacion_aurora.ipynb) y ejecute la celda de V07. Son dos herramientas independientes: si coinciden, la cifra es confiable.
 3. **Compare** con lo que predijo y con el resultado esperado de abajo.
 
+En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=6) esta es la fase 6 de 15.
+
 <div class="checkpoint" markdown="1">
 ✅ **Checkpoint V07.** Power BI y Python dan el mismo valor, y usted sabe explicar en una frase por qué da ese valor y no el que predijo.
 </div>
@@ -66,6 +68,8 @@ El correo de Andrés Mejía trae tres números para «el pago del mes». Este m�
 2. **Contraste con Python.** Abra el [cuaderno de verificaciones](../casos/verificacion_aurora.ipynb) y ejecute la celda de V08. Son dos herramientas independientes: si coinciden, la cifra es confiable.
 3. **Compare** con lo que predijo y con el resultado esperado de abajo.
 
+En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=7) esta es la fase 7 de 15.
+
 <div class="checkpoint" markdown="1">
 ✅ **Checkpoint V08.** Power BI y Python dan el mismo valor, y usted sabe explicar en una frase por qué da ese valor y no el que predijo.
 </div>
@@ -86,6 +90,8 @@ El correo de Andrés Mejía trae tres números para «el pago del mes». Este m�
 1. **Construya en Power BI.** Lleve los umbrales de la matriz de indicadores a un semáforo. Los pasos exactos, las medidas DAX y el código de Power Query están en la [verificación V09](../casos/verificacion_aurora.md#v09--ponga-los-umbrales-de-la-matriz-en-un-semáforo). Use fPagos y fVentas. **Visual:** Una matriz con indicador, valor y estado, con formato condicional.
 2. **Contraste con Python.** Abra el [cuaderno de verificaciones](../casos/verificacion_aurora.ipynb) y ejecute la celda de V09. Son dos herramientas independientes: si coinciden, la cifra es confiable.
 3. **Compare** con lo que predijo y con el resultado esperado de abajo.
+
+En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=8) esta es la fase 8 de 15.
 
 <div class="checkpoint" markdown="1">
 ✅ **Checkpoint V09.** Power BI y Python dan el mismo valor, y usted sabe explicar en una frase por qué da ese valor y no el que predijo.

@@ -43,6 +43,8 @@ Un buen tablero no muestra datos: afirma algo y deja ver la evidencia. Con Auror
 2. **Contraste con Python.** Abra el [cuaderno de verificaciones](../casos/verificacion_aurora.ipynb) y ejecute la celda de V10. Son dos herramientas independientes: si coinciden, la cifra es confiable.
 3. **Compare** con lo que predijo y con el resultado esperado de abajo.
 
+En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=9) esta es la fase 9 de 15.
+
 <div class="checkpoint" markdown="1">
 ✅ **Checkpoint V10.** Power BI y Python dan el mismo valor, y usted sabe explicar en una frase por qué da ese valor y no el que predijo.
 </div>
@@ -63,6 +65,8 @@ Un buen tablero no muestra datos: afirma algo y deja ver la evidencia. Con Auror
 1. **Construya en Power BI.** Resalte una sola serie en color y deje el resto en gris, con una línea de umbral. Los pasos exactos, las medidas DAX y el código de Power Query están en la [verificación V11](../casos/verificacion_aurora.md#v11--resalte-las-devoluciones-de-t03-frente-al-resto). Use fVentas, dTiendas y dCalendario. **Visual:** Gráfico de líneas por mes con tres líneas: T03, resto y umbral.
 2. **Contraste con Python.** Abra el [cuaderno de verificaciones](../casos/verificacion_aurora.ipynb) y ejecute la celda de V11. Son dos herramientas independientes: si coinciden, la cifra es confiable.
 3. **Compare** con lo que predijo y con el resultado esperado de abajo.
+
+En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=9) esta es la fase 9 de 15.
 
 <div class="checkpoint" markdown="1">
 ✅ **Checkpoint V11.** Power BI y Python dan el mismo valor, y usted sabe explicar en una frase por qué da ese valor y no el que predijo.
@@ -85,6 +89,8 @@ Un buen tablero no muestra datos: afirma algo y deja ver la evidencia. Con Auror
 1. **Construya en Power BI.** Escriba un titular dinámico y póngalo a prueba en un mes en que no pasa nada. Los pasos exactos, las medidas DAX y el código de Power Query están en la [verificación V12](../casos/verificacion_aurora.md#v12--haga-un-titular-dinámico-y-póngalo-a-prueba). Use fVentas, dTiendas y dCalendario. **Visual:** Tarjeta de texto con segmentador de mes.
 2. **Contraste con Python.** Abra el [cuaderno de verificaciones](../casos/verificacion_aurora.ipynb) y ejecute la celda de V12. Son dos herramientas independientes: si coinciden, la cifra es confiable.
 3. **Compare** con lo que predijo y con el resultado esperado de abajo.
+
+En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=10) esta es la fase 10 de 15.
 
 <div class="checkpoint" markdown="1">
 ✅ **Checkpoint V12.** Power BI y Python dan el mismo valor, y usted sabe explicar en una frase por qué da ese valor y no el que predijo.

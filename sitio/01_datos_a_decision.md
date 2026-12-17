@@ -48,6 +48,8 @@ La gerente de Aurora prometió una sola cifra para toda la cadena, y en marzo la
 2. **Contraste con Python.** Abra el [cuaderno de verificaciones](../casos/verificacion_aurora.ipynb) y ejecute la celda de V01. Son dos herramientas independientes: si coinciden, la cifra es confiable.
 3. **Compare** con lo que predijo y con el resultado esperado de abajo.
 
+En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=1) esta es la fase 1 de 15.
+
 <div class="checkpoint" markdown="1">
 ✅ **Checkpoint V01.** Power BI y Python dan el mismo valor, y usted sabe explicar en una frase por qué da ese valor y no el que predijo.
 </div>
@@ -72,6 +74,8 @@ La gerente de Aurora prometió una sola cifra para toda la cadena, y en marzo la
 2. **Contraste con Python.** Abra el [cuaderno de verificaciones](../casos/verificacion_aurora.ipynb) y ejecute la celda de V02. Son dos herramientas independientes: si coinciden, la cifra es confiable.
 3. **Compare** con lo que predijo y con el resultado esperado de abajo.
 
+En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=2) esta es la fase 2 de 15.
+
 <div class="checkpoint" markdown="1">
 ✅ **Checkpoint V02.** Power BI y Python dan el mismo valor, y usted sabe explicar en una frase por qué da ese valor y no el que predijo.
 </div>
@@ -94,6 +98,8 @@ La gerente de Aurora prometió una sola cifra para toda la cadena, y en marzo la
 2. **Contraste con Python.** Abra el [cuaderno de verificaciones](../casos/verificacion_aurora.ipynb) y ejecute la celda de V03. Son dos herramientas independientes: si coinciden, la cifra es confiable.
 3. **Compare** con lo que predijo y con el resultado esperado de abajo.
 
+En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=3) esta es la fase 3 de 15.
+
 <div class="checkpoint" markdown="1">
 ✅ **Checkpoint V03.** Power BI y Python dan el mismo valor, y usted sabe explicar en una frase por qué da ese valor y no el que predijo.
 </div>
@@ -114,6 +120,8 @@ La gerente de Aurora prometió una sola cifra para toda la cadena, y en marzo la
 1. **Construya en Power BI.** Cree el calendario y busque los días en que una tienda no tiene ventas. Los pasos exactos, las medidas DAX y el código de Power Query están en la [verificación V04](../casos/verificacion_aurora.md#v04--cree-el-calendario-y-encuentre-los-días-sin-ventas). Use ventas_diarias y un calendario nuevo. **Visual:** Tarjeta con dos segmentadores: tienda y mes.
 2. **Contraste con Python.** Abra el [cuaderno de verificaciones](../casos/verificacion_aurora.ipynb) y ejecute la celda de V04. Son dos herramientas independientes: si coinciden, la cifra es confiable.
 3. **Compare** con lo que predijo y con el resultado esperado de abajo.
+
+En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=4) esta es la fase 4 de 15.
 
 <div class="checkpoint" markdown="1">
 ✅ **Checkpoint V04.** Power BI y Python dan el mismo valor, y usted sabe explicar en una frase por qué da ese valor y no el que predijo.
@@ -137,6 +145,8 @@ La gerente de Aurora prometió una sola cifra para toda la cadena, y en marzo la
 2. **Contraste con Python.** Abra el [cuaderno de verificaciones](../casos/verificacion_aurora.ipynb) y ejecute la celda de V05. Son dos herramientas independientes: si coinciden, la cifra es confiable.
 3. **Compare** con lo que predijo y con el resultado esperado de abajo.
 
+En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=5) esta es la fase 5 de 15.
+
 <div class="checkpoint" markdown="1">
 ✅ **Checkpoint V05.** Power BI y Python dan el mismo valor, y usted sabe explicar en una frase por qué da ese valor y no el que predijo.
 </div>
@@ -157,6 +167,8 @@ La gerente de Aurora prometió una sola cifra para toda la cadena, y en marzo la
 1. **Construya en Power BI.** Escriba un KPI, un KRI y un KCI como medidas con nombre. Los pasos exactos, las medidas DAX y el código de Power Query están en la [verificación V06](../casos/verificacion_aurora.md#v06--calcule-un-kpi-un-kri-y-un-kci). Use fPagos y fVentas. **Visual:** Tres tarjetas, una por indicador.
 2. **Contraste con Python.** Abra el [cuaderno de verificaciones](../casos/verificacion_aurora.ipynb) y ejecute la celda de V06. Son dos herramientas independientes: si coinciden, la cifra es confiable.
 3. **Compare** con lo que predijo y con el resultado esperado de abajo.
+
+En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=8) esta es la fase 8 de 15.
 
 <div class="checkpoint" markdown="1">
 ✅ **Checkpoint V06.** Power BI y Python dan el mismo valor, y usted sabe explicar en una frase por qué da ese valor y no el que predijo.

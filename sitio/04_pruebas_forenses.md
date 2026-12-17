@@ -48,6 +48,8 @@ Cada prueba produce una **señal**, no una conclusión. Este módulo enseña a e
 2. **Contraste con Python.** Abra el [cuaderno de verificaciones](../casos/verificacion_aurora.ipynb) y ejecute la celda de V13. Son dos herramientas independientes: si coinciden, la cifra es confiable.
 3. **Compare** con lo que predijo y con el resultado esperado de abajo.
 
+En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=11) esta es la fase 11 de 15.
+
 <div class="checkpoint" markdown="1">
 ✅ **Checkpoint V13.** Power BI y Python dan el mismo valor, y usted sabe explicar en una frase por qué da ese valor y no el que predijo.
 </div>
@@ -70,6 +72,8 @@ Cada prueba produce una **señal**, no una conclusión. Este módulo enseña a e
 2. **Contraste con Python.** Abra el [cuaderno de verificaciones](../casos/verificacion_aurora.ipynb) y ejecute la celda de V14. Son dos herramientas independientes: si coinciden, la cifra es confiable.
 3. **Compare** con lo que predijo y con el resultado esperado de abajo.
 
+En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=12) esta es la fase 12 de 15.
+
 <div class="checkpoint" markdown="1">
 ✅ **Checkpoint V14.** Power BI y Python dan el mismo valor, y usted sabe explicar en una frase por qué da ese valor y no el que predijo.
 </div>
@@ -90,6 +94,8 @@ Cada prueba produce una **señal**, no una conclusión. Este módulo enseña a e
 1. **Construya en Power BI.** Busque pagos entre el 95 % y el 100 % del límite de aprobación. Los pasos exactos, las medidas DAX y el código de Power Query están en la [verificación V15](../casos/verificacion_aurora.md#v15--busque-pagos-pegados-al-límite-de-aprobación). Use fPagos y dCalendario. **Visual:** Tarjeta y matriz por proveedor, con segmentador de mes.
 2. **Contraste con Python.** Abra el [cuaderno de verificaciones](../casos/verificacion_aurora.ipynb) y ejecute la celda de V15. Son dos herramientas independientes: si coinciden, la cifra es confiable.
 3. **Compare** con lo que predijo y con el resultado esperado de abajo.
+
+En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=13) esta es la fase 13 de 15.
 
 <div class="checkpoint" markdown="1">
 ✅ **Checkpoint V15.** Power BI y Python dan el mismo valor, y usted sabe explicar en una frase por qué da ese valor y no el que predijo.
@@ -113,6 +119,8 @@ Cada prueba produce una **señal**, no una conclusión. Este módulo enseña a e
 2. **Contraste con Python.** Abra el [cuaderno de verificaciones](../casos/verificacion_aurora.ipynb) y ejecute la celda de V16. Son dos herramientas independientes: si coinciden, la cifra es confiable.
 3. **Compare** con lo que predijo y con el resultado esperado de abajo.
 
+En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=14) esta es la fase 14 de 15.
+
 <div class="checkpoint" markdown="1">
 ✅ **Checkpoint V16.** Power BI y Python dan el mismo valor, y usted sabe explicar en una frase por qué da ese valor y no el que predijo.
 </div>
@@ -134,6 +142,8 @@ Cada prueba produce una **señal**, no una conclusión. Este módulo enseña a e
 1. **Construya en Power BI.** Cruce las cuentas bancarias de los proveedores con las de nómina. Los pasos exactos, las medidas DAX y el código de Power Query están en la [verificación V17](../casos/verificacion_aurora.md#v17--cruce-cuentas-bancarias-de-proveedores-y-de-nómina). Use dProveedores, dEmpleados y fPagos. **Visual:** Tarjeta y tabla de pagos del proveedor señalado.
 2. **Contraste con Python.** Abra el [cuaderno de verificaciones](../casos/verificacion_aurora.ipynb) y ejecute la celda de V17. Son dos herramientas independientes: si coinciden, la cifra es confiable.
 3. **Compare** con lo que predijo y con el resultado esperado de abajo.
+
+En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=15) esta es la fase 15 de 15.
 
 <div class="checkpoint" markdown="1">
 ✅ **Checkpoint V17.** Power BI y Python dan el mismo valor, y usted sabe explicar en una frase por qué da ese valor y no el que predijo.
