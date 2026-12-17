@@ -32,6 +32,15 @@ La gerente de Aurora prometió una sola cifra para toda la cadena, y en marzo la
 | **CRISP-DM** | Un ciclo de seis fases para trabajar un problema de datos, de entender el negocio a desplegar. | Una receta con pasos que se pueden repetir. | [Nota 3](../lecturas/notas_conceptuales/03_crisp_dm.md) |
 | **KPI, KRI y KCI** | Indicadores de desempeño, de riesgo y de control. | Velocímetro, luz de aceite y cinturón de seguridad. | [Verificación V06](../casos/verificacion_aurora.md#v06--calcule-un-kpi-un-kri-y-un-kci) |
 
+## Teoría de este módulo
+
+Si quiere entender el porqué antes o después de construir:
+
+- [Entender el problema](../teoria/01_entender_problema.md): Antes de abrir Power BI hay que saber qué decisión se quiere apoyar y qué sería una anomalía para esta organización.
+- [Entender los datos: gobierno y calidad](../teoria/02_entender_datos.md): Conocer de dónde vienen los datos, quién responde por ellos y qué tan confiables son antes de usarlos.
+- [Conectar y preparar los datos](../teoria/03_conectar_preparar.md): Traer los datos desde su fuente y dejarlos listos sin alterar el original.
+- [Modelar los datos](../teoria/04_modelar.md): Organizar las tablas para que una pregunta de negocio se responda con la menor ambigüedad posible.
+
 ## Antes de empezar
 
 - [ ] Hizo el [módulo 00](00_preparacion.md): las seis tablas están cargadas y el ambiente verificado.
@@ -48,7 +57,7 @@ La gerente de Aurora prometió una sola cifra para toda la cadena, y en marzo la
 2. **Contraste con Python.** Abra el [cuaderno de verificaciones](../casos/verificacion_aurora.ipynb) y ejecute la celda de V01. Son dos herramientas independientes: si coinciden, la cifra es confiable.
 3. **Compare** con lo que predijo y con el resultado esperado de abajo.
 
-En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=1) esta es la fase 1 de 15.
+En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=1) esta es la fase 1 de 15. Si quiere repasar el porqué, lea la teoría: [Entender los datos: gobierno y calidad](../teoria/02_entender_datos.md).
 
 <div class="checkpoint" markdown="1">
 ✅ **Checkpoint V01.** Power BI y Python dan el mismo valor, y usted sabe explicar en una frase por qué da ese valor y no el que predijo.
@@ -74,7 +83,7 @@ En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=1) esta es 
 2. **Contraste con Python.** Abra el [cuaderno de verificaciones](../casos/verificacion_aurora.ipynb) y ejecute la celda de V02. Son dos herramientas independientes: si coinciden, la cifra es confiable.
 3. **Compare** con lo que predijo y con el resultado esperado de abajo.
 
-En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=2) esta es la fase 2 de 15.
+En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=2) esta es la fase 2 de 15. Si quiere repasar el porqué, lea la teoría: [Entender los datos: gobierno y calidad](../teoria/02_entender_datos.md).
 
 <div class="checkpoint" markdown="1">
 ✅ **Checkpoint V02.** Power BI y Python dan el mismo valor, y usted sabe explicar en una frase por qué da ese valor y no el que predijo.
@@ -98,7 +107,7 @@ En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=2) esta es 
 2. **Contraste con Python.** Abra el [cuaderno de verificaciones](../casos/verificacion_aurora.ipynb) y ejecute la celda de V03. Son dos herramientas independientes: si coinciden, la cifra es confiable.
 3. **Compare** con lo que predijo y con el resultado esperado de abajo.
 
-En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=3) esta es la fase 3 de 15.
+En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=3) esta es la fase 3 de 15. Si quiere repasar el porqué, lea la teoría: [Conectar y preparar los datos](../teoria/03_conectar_preparar.md).
 
 <div class="checkpoint" markdown="1">
 ✅ **Checkpoint V03.** Power BI y Python dan el mismo valor, y usted sabe explicar en una frase por qué da ese valor y no el que predijo.
@@ -121,7 +130,7 @@ En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=3) esta es 
 2. **Contraste con Python.** Abra el [cuaderno de verificaciones](../casos/verificacion_aurora.ipynb) y ejecute la celda de V04. Son dos herramientas independientes: si coinciden, la cifra es confiable.
 3. **Compare** con lo que predijo y con el resultado esperado de abajo.
 
-En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=4) esta es la fase 4 de 15.
+En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=4) esta es la fase 4 de 15. Si quiere repasar el porqué, lea la teoría: [Modelar los datos](../teoria/04_modelar.md).
 
 <div class="checkpoint" markdown="1">
 ✅ **Checkpoint V04.** Power BI y Python dan el mismo valor, y usted sabe explicar en una frase por qué da ese valor y no el que predijo.
@@ -145,7 +154,7 @@ En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=4) esta es 
 2. **Contraste con Python.** Abra el [cuaderno de verificaciones](../casos/verificacion_aurora.ipynb) y ejecute la celda de V05. Son dos herramientas independientes: si coinciden, la cifra es confiable.
 3. **Compare** con lo que predijo y con el resultado esperado de abajo.
 
-En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=5) esta es la fase 5 de 15.
+En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=5) esta es la fase 5 de 15. Si quiere repasar el porqué, lea la teoría: [Modelar los datos](../teoria/04_modelar.md).
 
 <div class="checkpoint" markdown="1">
 ✅ **Checkpoint V05.** Power BI y Python dan el mismo valor, y usted sabe explicar en una frase por qué da ese valor y no el que predijo.
@@ -168,7 +177,7 @@ En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=5) esta es 
 2. **Contraste con Python.** Abra el [cuaderno de verificaciones](../casos/verificacion_aurora.ipynb) y ejecute la celda de V06. Son dos herramientas independientes: si coinciden, la cifra es confiable.
 3. **Compare** con lo que predijo y con el resultado esperado de abajo.
 
-En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=8) esta es la fase 8 de 15.
+En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=8) esta es la fase 8 de 15. Si quiere repasar el porqué, lea la teoría: [Medir: la capa semántica](../teoria/05_medir_capa_semantica.md).
 
 <div class="checkpoint" markdown="1">
 ✅ **Checkpoint V06.** Power BI y Python dan el mismo valor, y usted sabe explicar en una frase por qué da ese valor y no el que predijo.

@@ -18,6 +18,13 @@ Aurora le enseñó un método con las respuestas a la vista. Con COAGUA, las res
 - Relacionar cada verificación de Aurora con la tarea equivalente de su equipo en COAGUA.
 - Escribir su propio plan de trabajo para el caso integrador.
 
+## Teoría de este módulo
+
+Si quiere entender el porqué antes o después de construir:
+
+- [Entender el problema](../teoria/01_entender_problema.md): Antes de abrir Power BI hay que saber qué decisión se quiere apoyar y qué sería una anomalía para esta organización.
+- [Prevenir y decidir](../teoria/08_prevenir_decidir.md): Pasar de encontrar el problema a impedir que se repita, y de la cifra a la decisión.
+
 ## De Aurora a COAGUA
 
 | En Aurora usted… | En COAGUA su equipo… | Dónde se explica |

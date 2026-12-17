@@ -31,6 +31,12 @@ Aurora es el caso que el docente resuelve a la vista; usted comprueba cada cifra
 | **Consulta de Power Query** | Cada archivo que carga se convierte en una consulta con nombre propio. | Una receta que se puede repetir con otro archivo. | [Preparación de la guía](../casos/verificacion_aurora.md#preparación-una-sola-vez) |
 | **Tipo de dato** | La clase de valor de una columna: fecha, número o texto. | Etiquetar el frasco: sal y azúcar se parecen hasta que se prueban. | [Paso 6 de la guía](../casos/verificacion_aurora.md#paso-6--revise-los-encabezados-y-los-tipos-de-dato) |
 
+## Teoría de este módulo
+
+Si quiere entender el porqué antes o después de construir:
+
+- [Conectar y preparar los datos](../teoria/03_conectar_preparar.md): Traer los datos desde su fuente y dejarlos listos sin alterar el original.
+
 ## Antes de empezar
 
 - [ ] Un computador con Windows, o la alternativa para Mac de la [instalación](../recursos/instalacion.md).

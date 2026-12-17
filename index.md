@@ -14,6 +14,8 @@ Lo que construimos, capa por capa. Cada pieza dice en qué verificación se hace
 
 [Ver el mapa por fases](recursos/mapa_aurora_interactivo.html): lo ya construido se pinta de azul, lo que falta queda más claro y la fase actual parpadea. Se avanza con los botones o con las flechas del teclado.
 
+Cada fase también tiene su explicación: [teoría por fase](teoria/README.md), desde entender el problema hasta prevenir y decidir.
+
 ## Cómo se trabaja cada módulo
 
 1. **Prediga** en papel qué cree que va a dar.

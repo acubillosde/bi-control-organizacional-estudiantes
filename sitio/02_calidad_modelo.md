@@ -29,6 +29,14 @@ El correo de Andrés Mejía trae tres números para «el pago del mes». Este m�
 | **Definición única** | Una medida con nombre y fórmula que todos usan para la misma cifra. | Una sola hora oficial para toda la oficina. | [Verificación V07](../casos/verificacion_aurora.md#v07--reproduzca-los-tres-números-de-marzo) |
 | **Umbral** | El valor desde el cual un indicador cambia de color. | La marca roja del termómetro. | [Verificación V09](../casos/verificacion_aurora.md#v09--ponga-los-umbrales-de-la-matriz-en-un-semáforo) |
 
+## Teoría de este módulo
+
+Si quiere entender el porqué antes o después de construir:
+
+- [Entender los datos: gobierno y calidad](../teoria/02_entender_datos.md): Conocer de dónde vienen los datos, quién responde por ellos y qué tan confiables son antes de usarlos.
+- [Modelar los datos](../teoria/04_modelar.md): Organizar las tablas para que una pregunta de negocio se responda con la menor ambigüedad posible.
+- [Medir: la capa semántica](../teoria/05_medir_capa_semantica.md): Escribir una sola vez qué significa cada cifra, para que todos los tableros digan lo mismo.
+
 ## Antes de empezar
 
 - [ ] Terminó el [módulo 01](01_datos_a_decision.md): tiene `fPagos`, el calendario y las columnas de control.
@@ -44,7 +52,7 @@ El correo de Andrés Mejía trae tres números para «el pago del mes». Este m�
 2. **Contraste con Python.** Abra el [cuaderno de verificaciones](../casos/verificacion_aurora.ipynb) y ejecute la celda de V07. Son dos herramientas independientes: si coinciden, la cifra es confiable.
 3. **Compare** con lo que predijo y con el resultado esperado de abajo.
 
-En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=6) esta es la fase 6 de 15.
+En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=6) esta es la fase 6 de 15. Si quiere repasar el porqué, lea la teoría: [Medir: la capa semántica](../teoria/05_medir_capa_semantica.md).
 
 <div class="checkpoint" markdown="1">
 ✅ **Checkpoint V07.** Power BI y Python dan el mismo valor, y usted sabe explicar en una frase por qué da ese valor y no el que predijo.
@@ -68,7 +76,7 @@ En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=6) esta es 
 2. **Contraste con Python.** Abra el [cuaderno de verificaciones](../casos/verificacion_aurora.ipynb) y ejecute la celda de V08. Son dos herramientas independientes: si coinciden, la cifra es confiable.
 3. **Compare** con lo que predijo y con el resultado esperado de abajo.
 
-En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=7) esta es la fase 7 de 15.
+En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=7) esta es la fase 7 de 15. Si quiere repasar el porqué, lea la teoría: [Entender los datos: gobierno y calidad](../teoria/02_entender_datos.md).
 
 <div class="checkpoint" markdown="1">
 ✅ **Checkpoint V08.** Power BI y Python dan el mismo valor, y usted sabe explicar en una frase por qué da ese valor y no el que predijo.
@@ -91,7 +99,7 @@ En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=7) esta es 
 2. **Contraste con Python.** Abra el [cuaderno de verificaciones](../casos/verificacion_aurora.ipynb) y ejecute la celda de V09. Son dos herramientas independientes: si coinciden, la cifra es confiable.
 3. **Compare** con lo que predijo y con el resultado esperado de abajo.
 
-En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=8) esta es la fase 8 de 15.
+En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=8) esta es la fase 8 de 15. Si quiere repasar el porqué, lea la teoría: [Medir: la capa semántica](../teoria/05_medir_capa_semantica.md).
 
 <div class="checkpoint" markdown="1">
 ✅ **Checkpoint V09.** Power BI y Python dan el mismo valor, y usted sabe explicar en una frase por qué da ese valor y no el que predijo.

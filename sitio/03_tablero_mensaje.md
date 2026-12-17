@@ -28,6 +28,12 @@ Un buen tablero no muestra datos: afirma algo y deja ver la evidencia. Con Auror
 | **Titular conclusivo** | Una frase que afirma lo que muestra el gráfico, con la cifra. | El titular de un periódico, no el nombre de la sección. | [Verificación V12](../casos/verificacion_aurora.md#v12--haga-un-titular-dinámico-y-póngalo-a-prueba) |
 | **Color con significado** | Gris para el contexto, un acento para lo que requiere atención. | Un marcador amarillo en una hoja: solo la línea clave. | [Verificación V11](../casos/verificacion_aurora.md#v11--resalte-las-devoluciones-de-t03-frente-al-resto) |
 
+## Teoría de este módulo
+
+Si quiere entender el porqué antes o después de construir:
+
+- [Comunicar: visualización y mensaje](../teoria/06_comunicar.md): Un tablero no muestra datos: afirma algo y deja ver la evidencia.
+
 ## Antes de empezar
 
 - [ ] Terminó el [módulo 02](02_calidad_modelo.md).
@@ -43,7 +49,7 @@ Un buen tablero no muestra datos: afirma algo y deja ver la evidencia. Con Auror
 2. **Contraste con Python.** Abra el [cuaderno de verificaciones](../casos/verificacion_aurora.ipynb) y ejecute la celda de V10. Son dos herramientas independientes: si coinciden, la cifra es confiable.
 3. **Compare** con lo que predijo y con el resultado esperado de abajo.
 
-En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=9) esta es la fase 9 de 15.
+En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=9) esta es la fase 9 de 15. Si quiere repasar el porqué, lea la teoría: [Comunicar: visualización y mensaje](../teoria/06_comunicar.md).
 
 <div class="checkpoint" markdown="1">
 ✅ **Checkpoint V10.** Power BI y Python dan el mismo valor, y usted sabe explicar en una frase por qué da ese valor y no el que predijo.
@@ -66,7 +72,7 @@ En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=9) esta es 
 2. **Contraste con Python.** Abra el [cuaderno de verificaciones](../casos/verificacion_aurora.ipynb) y ejecute la celda de V11. Son dos herramientas independientes: si coinciden, la cifra es confiable.
 3. **Compare** con lo que predijo y con el resultado esperado de abajo.
 
-En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=9) esta es la fase 9 de 15.
+En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=9) esta es la fase 9 de 15. Si quiere repasar el porqué, lea la teoría: [Comunicar: visualización y mensaje](../teoria/06_comunicar.md).
 
 <div class="checkpoint" markdown="1">
 ✅ **Checkpoint V11.** Power BI y Python dan el mismo valor, y usted sabe explicar en una frase por qué da ese valor y no el que predijo.
@@ -90,7 +96,7 @@ En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=9) esta es 
 2. **Contraste con Python.** Abra el [cuaderno de verificaciones](../casos/verificacion_aurora.ipynb) y ejecute la celda de V12. Son dos herramientas independientes: si coinciden, la cifra es confiable.
 3. **Compare** con lo que predijo y con el resultado esperado de abajo.
 
-En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=10) esta es la fase 10 de 15.
+En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=10) esta es la fase 10 de 15. Si quiere repasar el porqué, lea la teoría: [Comunicar: visualización y mensaje](../teoria/06_comunicar.md).
 
 <div class="checkpoint" markdown="1">
 ✅ **Checkpoint V12.** Power BI y Python dan el mismo valor, y usted sabe explicar en una frase por qué da ese valor y no el que predijo.

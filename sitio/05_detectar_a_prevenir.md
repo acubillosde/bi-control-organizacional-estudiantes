@@ -28,6 +28,12 @@ Hasta aquí Aurora era un conjunto de CSV: usted **detectaba** los problemas des
 | **Mínimo privilegio** | Cada usuario ve solo lo que necesita; los datos personales van aparte. | La llave del archivo solo la tiene quien trabaja allí. | [Conexión desde Power BI](../casos/aurora_conexion_power_bi.md) |
 | **Prevenir frente a detectar** | Un control preventivo impide el error; uno detectivo lo encuentra después. | El cinturón que evita la lesión frente a la radiografía que la descubre. | [Aurora en una base de datos](../casos/aurora_base_de_datos.md) |
 
+## Teoría de este módulo
+
+Si quiere entender el porqué antes o después de construir:
+
+- [Prevenir y decidir](../teoria/08_prevenir_decidir.md): Pasar de encontrar el problema a impedir que se repita, y de la cifra a la decisión.
+
 ## Antes de empezar
 
 - [ ] Terminó el [módulo 04](04_pruebas_forenses.md).

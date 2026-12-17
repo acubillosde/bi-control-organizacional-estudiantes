@@ -32,6 +32,12 @@ Cada prueba produce una **señal**, no una conclusión. Este módulo enseña a e
 | **Segregación de funciones** | Que quien registra una operación no sea quien la aprueba. | Quien cuenta el dinero no es quien firma el cheque. | [Verificación V16](../casos/verificacion_aurora.md#v16--mida-el-valor-y-la-concentración-de-las-dos-señales) |
 | **Falso positivo** | Una alerta que resulta ser un caso legítimo. | La alarma de humo que suena con la tostada. | [Glosario](../lecturas/notas_conceptuales/glosario.md) |
 
+## Teoría de este módulo
+
+Si quiere entender el porqué antes o después de construir:
+
+- [Detectar: analítica forense y control interno](../teoria/07_detectar.md): Buscar señales de riesgo en los datos y decir con honestidad cuánto valen.
+
 ## Antes de empezar
 
 - [ ] Terminó el [módulo 03](03_tablero_mensaje.md).
@@ -48,7 +54,7 @@ Cada prueba produce una **señal**, no una conclusión. Este módulo enseña a e
 2. **Contraste con Python.** Abra el [cuaderno de verificaciones](../casos/verificacion_aurora.ipynb) y ejecute la celda de V13. Son dos herramientas independientes: si coinciden, la cifra es confiable.
 3. **Compare** con lo que predijo y con el resultado esperado de abajo.
 
-En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=11) esta es la fase 11 de 15.
+En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=11) esta es la fase 11 de 15. Si quiere repasar el porqué, lea la teoría: [Detectar: analítica forense y control interno](../teoria/07_detectar.md).
 
 <div class="checkpoint" markdown="1">
 ✅ **Checkpoint V13.** Power BI y Python dan el mismo valor, y usted sabe explicar en una frase por qué da ese valor y no el que predijo.
@@ -72,7 +78,7 @@ En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=11) esta es
 2. **Contraste con Python.** Abra el [cuaderno de verificaciones](../casos/verificacion_aurora.ipynb) y ejecute la celda de V14. Son dos herramientas independientes: si coinciden, la cifra es confiable.
 3. **Compare** con lo que predijo y con el resultado esperado de abajo.
 
-En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=12) esta es la fase 12 de 15.
+En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=12) esta es la fase 12 de 15. Si quiere repasar el porqué, lea la teoría: [Detectar: analítica forense y control interno](../teoria/07_detectar.md).
 
 <div class="checkpoint" markdown="1">
 ✅ **Checkpoint V14.** Power BI y Python dan el mismo valor, y usted sabe explicar en una frase por qué da ese valor y no el que predijo.
@@ -95,7 +101,7 @@ En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=12) esta es
 2. **Contraste con Python.** Abra el [cuaderno de verificaciones](../casos/verificacion_aurora.ipynb) y ejecute la celda de V15. Son dos herramientas independientes: si coinciden, la cifra es confiable.
 3. **Compare** con lo que predijo y con el resultado esperado de abajo.
 
-En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=13) esta es la fase 13 de 15.
+En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=13) esta es la fase 13 de 15. Si quiere repasar el porqué, lea la teoría: [Detectar: analítica forense y control interno](../teoria/07_detectar.md).
 
 <div class="checkpoint" markdown="1">
 ✅ **Checkpoint V15.** Power BI y Python dan el mismo valor, y usted sabe explicar en una frase por qué da ese valor y no el que predijo.
@@ -119,7 +125,7 @@ En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=13) esta es
 2. **Contraste con Python.** Abra el [cuaderno de verificaciones](../casos/verificacion_aurora.ipynb) y ejecute la celda de V16. Son dos herramientas independientes: si coinciden, la cifra es confiable.
 3. **Compare** con lo que predijo y con el resultado esperado de abajo.
 
-En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=14) esta es la fase 14 de 15.
+En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=14) esta es la fase 14 de 15. Si quiere repasar el porqué, lea la teoría: [Detectar: analítica forense y control interno](../teoria/07_detectar.md).
 
 <div class="checkpoint" markdown="1">
 ✅ **Checkpoint V16.** Power BI y Python dan el mismo valor, y usted sabe explicar en una frase por qué da ese valor y no el que predijo.
@@ -143,7 +149,7 @@ En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=14) esta es
 2. **Contraste con Python.** Abra el [cuaderno de verificaciones](../casos/verificacion_aurora.ipynb) y ejecute la celda de V17. Son dos herramientas independientes: si coinciden, la cifra es confiable.
 3. **Compare** con lo que predijo y con el resultado esperado de abajo.
 
-En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=15) esta es la fase 15 de 15.
+En el [mapa de Aurora](../recursos/mapa_aurora_interactivo.html?fase=15) esta es la fase 15 de 15. Si quiere repasar el porqué, lea la teoría: [Detectar: analítica forense y control interno](../teoria/07_detectar.md).
 
 <div class="checkpoint" markdown="1">
 ✅ **Checkpoint V17.** Power BI y Python dan el mismo valor, y usted sabe explicar en una frase por qué da ese valor y no el que predijo.

@@ -17,6 +17,7 @@ exclude_docs: |
   /*
   !/index.md
   !/sitio/
+  !/teoria/
   !/assets/
   !/casos/
   !/lecturas/
@@ -107,6 +108,16 @@ nav:
       - "04 · Pruebas forenses": sitio/04_pruebas_forenses.md
       - "05 · De detectar a prevenir": sitio/05_detectar_a_prevenir.md
       - "06 · Cierre y puente a COAGUA": sitio/06_cierre.md
+  - Teoría por fase:
+      - Índice: teoria/README.md
+      - "1 · Entender el problema": teoria/01_entender_problema.md
+      - "2 · Gobierno y calidad": teoria/02_entender_datos.md
+      - "3 · Conectar y preparar": teoria/03_conectar_preparar.md
+      - "4 · Modelar los datos": teoria/04_modelar.md
+      - "5 · Capa semántica": teoria/05_medir_capa_semantica.md
+      - "6 · Comunicar": teoria/06_comunicar.md
+      - "7 · Analítica forense": teoria/07_detectar.md
+      - "8 · Prevenir y decidir": teoria/08_prevenir_decidir.md
   - Referencia:
       - Caso Tiendas Aurora: casos/caso_tiendas_aurora.md
       - Guía de verificación V01 a V17: casos/verificacion_aurora.md
