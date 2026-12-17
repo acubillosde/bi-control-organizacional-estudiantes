@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 680" role="img" aria-labelledby="t d" font-family="system-ui,Segoe UI,Roboto,sans-serif">
 <title id="t">Mapa de Aurora: de los seis archivos a la decisión</title>
 <desc id="d">Seis archivos de datos (tiendas, empleados, límites de aprobación, proveedores, pagos y ventas diarias) alimentan cinco capas, de abajo hacia arriba: preparación, modelo de datos, indicadores de control, alertas y pruebas forenses, y decisión y mensaje. Cada pieza indica la verificación V01 a V17 donde se construye.</desc>
+<style>.pieza rect{fill:#fff;stroke:#1F4E8C;stroke-width:2}.pieza .n{fill:#0F1B33}.pieza .d{fill:#4A5568}.pieza .v{fill:#7A4A00}.fuente{fill:#0F1B33}.pieza.hecho rect{fill:#1F4E8C}.pieza.hecho text{fill:#fff}.pieza.actual rect{fill:#F2B33D;stroke:#0F1B33;stroke-width:4}.pieza.actual text{fill:#0F1B33}.pieza.actual{animation:parpadeo 1.1s ease-in-out infinite}.pieza.pendiente rect{fill:#EFEADB;stroke:#8A8574;stroke-dasharray:6 4}.pieza.pendiente text{fill:#4A5568}@keyframes parpadeo{50%{opacity:.55}}@media (prefers-reduced-motion:reduce){.pieza.actual{animation:none}}</style>
 <rect width="1100" height="680" fill="#F7F4EC"/>
 <text x="550.0" y="30" text-anchor="middle" font-size="22" font-weight="700" fill="#0F1B33">Tiendas Aurora: de los datos a la decisión</text>
 <text x="550.0" y="52" text-anchor="middle" font-size="13" fill="#4A5568">El mapa de lo que construimos, capa por capa. Cada pieza dice dónde se hace (V01 a V17).</text>
@@ -8,59 +9,59 @@
 <text x="24" y="106" font-size="16" font-weight="700" fill="#0F1B33">Decisión y mensaje</text>
 <text x="24" y="125" font-size="12" fill="#4A5568">Donde el negocio actúa</text>
 <text x="24" y="143" font-size="11" font-weight="700" fill="#7A4A00">Módulo 03</text>
-<g><rect x="250" y="87" width="190" height="58" rx="8" fill="#FFFFFF" stroke="#1F4E8C" stroke-width="2"/><text x="262" y="109" font-size="14" font-weight="700" fill="#0F1B33">Tablero que afirma</text><text x="262" y="126" font-size="11" fill="#4A5568">color con significado · umbral</text><text x="262" y="140" font-size="10" font-weight="700" fill="#7A4A00" letter-spacing="1">V10 · V11</text></g>
-<g><rect x="452" y="87" width="190" height="58" rx="8" fill="#FFFFFF" stroke="#1F4E8C" stroke-width="2"/><text x="464" y="109" font-size="14" font-weight="700" fill="#0F1B33">Titular dinámico</text><text x="464" y="126" font-size="11" fill="#4A5568">cambia con los datos</text><text x="464" y="140" font-size="10" font-weight="700" fill="#7A4A00" letter-spacing="1">V12</text></g>
+<g class="pieza" data-orden="9" data-nombre="Tablero que afirma"><rect x="250" y="87" width="190" height="58" rx="8"/><text class="n" x="262" y="109" font-size="14" font-weight="700">Tablero que afirma</text><text class="d" x="262" y="126" font-size="11">color con significado · umbral</text><text class="v" x="262" y="140" font-size="10" font-weight="700" letter-spacing="1" data-base="V10 · V11">V10 · V11</text></g>
+<g class="pieza" data-orden="10" data-nombre="Titular dinámico"><rect x="452" y="87" width="190" height="58" rx="8"/><text class="n" x="464" y="109" font-size="14" font-weight="700">Titular dinámico</text><text class="d" x="464" y="126" font-size="11">cambia con los datos</text><text class="v" x="464" y="140" font-size="10" font-weight="700" letter-spacing="1" data-base="V12">V12</text></g>
 <rect x="12" y="162" width="1076" height="92" fill="#EFEADB" stroke="#C9C3B3"/>
 <text x="24" y="198" font-size="16" font-weight="700" fill="#0F1B33">Alertas y pruebas forenses</text>
 <text x="24" y="217" font-size="12" fill="#4A5568">Señales, no conclusiones</text>
 <text x="24" y="235" font-size="11" font-weight="700" fill="#7A4A00">Módulo 04</text>
-<g><rect x="250" y="179" width="155" height="58" rx="8" fill="#FFFFFF" stroke="#1F4E8C" stroke-width="2"/><text x="262" y="201" font-size="14" font-weight="700" fill="#0F1B33">Benford</text><text x="262" y="218" font-size="11" fill="#4A5568">primer dígito · MAD</text><text x="262" y="232" font-size="10" font-weight="700" fill="#7A4A00" letter-spacing="1">V13</text></g>
-<g><rect x="417" y="179" width="155" height="58" rx="8" fill="#FFFFFF" stroke="#1F4E8C" stroke-width="2"/><text x="429" y="201" font-size="14" font-weight="700" fill="#0F1B33">Duplicados</text><text x="429" y="218" font-size="11" fill="#4A5568">exactos y aproximados</text><text x="429" y="232" font-size="10" font-weight="700" fill="#7A4A00" letter-spacing="1">V14</text></g>
-<g><rect x="584" y="179" width="155" height="58" rx="8" fill="#FFFFFF" stroke="#1F4E8C" stroke-width="2"/><text x="596" y="201" font-size="14" font-weight="700" fill="#0F1B33">Cerca del límite</text><text x="596" y="218" font-size="11" fill="#4A5568">95 % a 100 %</text><text x="596" y="232" font-size="10" font-weight="700" fill="#7A4A00" letter-spacing="1">V15</text></g>
-<g><rect x="751" y="179" width="155" height="58" rx="8" fill="#FFFFFF" stroke="#1F4E8C" stroke-width="2"/><text x="763" y="201" font-size="14" font-weight="700" fill="#0F1B33">Segregación</text><text x="763" y="218" font-size="11" fill="#4A5568">usuario y día no hábil</text><text x="763" y="232" font-size="10" font-weight="700" fill="#7A4A00" letter-spacing="1">V16</text></g>
-<g><rect x="918" y="179" width="155" height="58" rx="8" fill="#FFFFFF" stroke="#1F4E8C" stroke-width="2"/><text x="930" y="201" font-size="14" font-weight="700" fill="#0F1B33">Cuentas cruzadas</text><text x="930" y="218" font-size="11" fill="#4A5568">proveedor y nómina</text><text x="930" y="232" font-size="10" font-weight="700" fill="#7A4A00" letter-spacing="1">V17</text></g>
+<g class="pieza" data-orden="11" data-nombre="Benford"><rect x="250" y="179" width="155" height="58" rx="8"/><text class="n" x="262" y="201" font-size="14" font-weight="700">Benford</text><text class="d" x="262" y="218" font-size="11">primer dígito · MAD</text><text class="v" x="262" y="232" font-size="10" font-weight="700" letter-spacing="1" data-base="V13">V13</text></g>
+<g class="pieza" data-orden="12" data-nombre="Duplicados"><rect x="417" y="179" width="155" height="58" rx="8"/><text class="n" x="429" y="201" font-size="14" font-weight="700">Duplicados</text><text class="d" x="429" y="218" font-size="11">exactos y aproximados</text><text class="v" x="429" y="232" font-size="10" font-weight="700" letter-spacing="1" data-base="V14">V14</text></g>
+<g class="pieza" data-orden="13" data-nombre="Cerca del límite"><rect x="584" y="179" width="155" height="58" rx="8"/><text class="n" x="596" y="201" font-size="14" font-weight="700">Cerca del límite</text><text class="d" x="596" y="218" font-size="11">95 % a 100 %</text><text class="v" x="596" y="232" font-size="10" font-weight="700" letter-spacing="1" data-base="V15">V15</text></g>
+<g class="pieza" data-orden="14" data-nombre="Segregación"><rect x="751" y="179" width="155" height="58" rx="8"/><text class="n" x="763" y="201" font-size="14" font-weight="700">Segregación</text><text class="d" x="763" y="218" font-size="11">usuario y día no hábil</text><text class="v" x="763" y="232" font-size="10" font-weight="700" letter-spacing="1" data-base="V16">V16</text></g>
+<g class="pieza" data-orden="15" data-nombre="Cuentas cruzadas"><rect x="918" y="179" width="155" height="58" rx="8"/><text class="n" x="930" y="201" font-size="14" font-weight="700">Cuentas cruzadas</text><text class="d" x="930" y="218" font-size="11">proveedor y nómina</text><text class="v" x="930" y="232" font-size="10" font-weight="700" letter-spacing="1" data-base="V17">V17</text></g>
 <rect x="12" y="254" width="1076" height="92" fill="#FFFFFF" stroke="#C9C3B3"/>
 <text x="24" y="290" font-size="16" font-weight="700" fill="#0F1B33">Indicadores de control</text>
 <text x="24" y="309" font-size="12" fill="#4A5568">Una definición, un semáforo</text>
 <text x="24" y="327" font-size="11" font-weight="700" fill="#7A4A00">Módulo 02</text>
-<g><rect x="250" y="271" width="190" height="58" rx="8" fill="#FFFFFF" stroke="#1F4E8C" stroke-width="2"/><text x="262" y="293" font-size="14" font-weight="700" fill="#0F1B33">«El pago del mes»</text><text x="262" y="310" font-size="11" fill="#4A5568">una sola definición</text><text x="262" y="324" font-size="10" font-weight="700" fill="#7A4A00" letter-spacing="1">V07</text></g>
-<g><rect x="452" y="271" width="190" height="58" rx="8" fill="#FFFFFF" stroke="#1F4E8C" stroke-width="2"/><text x="464" y="293" font-size="14" font-weight="700" fill="#0F1B33">Calidad del maestro</text><text x="464" y="310" font-size="11" fill="#4A5568">reglas en DAX</text><text x="464" y="324" font-size="10" font-weight="700" fill="#7A4A00" letter-spacing="1">V08</text></g>
-<g><rect x="654" y="271" width="190" height="58" rx="8" fill="#FFFFFF" stroke="#1F4E8C" stroke-width="2"/><text x="666" y="293" font-size="14" font-weight="700" fill="#0F1B33">KPI · KRI · KCI</text><text x="666" y="310" font-size="11" fill="#4A5568">umbrales y colores</text><text x="666" y="324" font-size="10" font-weight="700" fill="#7A4A00" letter-spacing="1">V06 · V09</text></g>
+<g class="pieza" data-orden="6" data-nombre="«El pago del mes»"><rect x="250" y="271" width="190" height="58" rx="8"/><text class="n" x="262" y="293" font-size="14" font-weight="700">«El pago del mes»</text><text class="d" x="262" y="310" font-size="11">una sola definición</text><text class="v" x="262" y="324" font-size="10" font-weight="700" letter-spacing="1" data-base="V07">V07</text></g>
+<g class="pieza" data-orden="7" data-nombre="Calidad del maestro"><rect x="452" y="271" width="190" height="58" rx="8"/><text class="n" x="464" y="293" font-size="14" font-weight="700">Calidad del maestro</text><text class="d" x="464" y="310" font-size="11">reglas en DAX</text><text class="v" x="464" y="324" font-size="10" font-weight="700" letter-spacing="1" data-base="V08">V08</text></g>
+<g class="pieza" data-orden="8" data-nombre="KPI · KRI · KCI"><rect x="654" y="271" width="190" height="58" rx="8"/><text class="n" x="666" y="293" font-size="14" font-weight="700">KPI · KRI · KCI</text><text class="d" x="666" y="310" font-size="11">umbrales y colores</text><text class="v" x="666" y="324" font-size="10" font-weight="700" letter-spacing="1" data-base="V06 · V09">V06 · V09</text></g>
 <rect x="12" y="346" width="1076" height="92" fill="#EFEADB" stroke="#C9C3B3"/>
 <text x="24" y="382" font-size="16" font-weight="700" fill="#0F1B33">Modelo de datos</text>
 <text x="24" y="401" font-size="12" fill="#4A5568">Estrella: hechos y dimensiones</text>
 <text x="24" y="419" font-size="11" font-weight="700" fill="#7A4A00">Módulos 01 y 02</text>
-<g><rect x="250" y="363" width="190" height="58" rx="8" fill="#FFFFFF" stroke="#1F4E8C" stroke-width="2"/><text x="262" y="385" font-size="14" font-weight="700" fill="#0F1B33">Calendario</text><text x="262" y="402" font-size="11" fill="#4A5568">días sin ventas</text><text x="262" y="416" font-size="10" font-weight="700" fill="#7A4A00" letter-spacing="1">V04</text></g>
-<g><rect x="452" y="363" width="190" height="58" rx="8" fill="#FFFFFF" stroke="#1F4E8C" stroke-width="2"/><text x="464" y="385" font-size="14" font-weight="700" fill="#0F1B33">Estrella</text><text x="464" y="402" font-size="11" fill="#4A5568">relaciones y límites</text><text x="464" y="416" font-size="10" font-weight="700" fill="#7A4A00" letter-spacing="1">V05</text></g>
+<g class="pieza" data-orden="4" data-nombre="Calendario"><rect x="250" y="363" width="190" height="58" rx="8"/><text class="n" x="262" y="385" font-size="14" font-weight="700">Calendario</text><text class="d" x="262" y="402" font-size="11">días sin ventas</text><text class="v" x="262" y="416" font-size="10" font-weight="700" letter-spacing="1" data-base="V04">V04</text></g>
+<g class="pieza" data-orden="5" data-nombre="Estrella"><rect x="452" y="363" width="190" height="58" rx="8"/><text class="n" x="464" y="385" font-size="14" font-weight="700">Estrella</text><text class="d" x="464" y="402" font-size="11">relaciones y límites</text><text class="v" x="464" y="416" font-size="10" font-weight="700" letter-spacing="1" data-base="V05">V05</text></g>
 <rect x="12" y="438" width="1076" height="92" fill="#FFFFFF" stroke="#C9C3B3"/>
 <text x="24" y="474" font-size="16" font-weight="700" fill="#0F1B33">Preparación (ETL)</text>
 <text x="24" y="493" font-size="12" fill="#4A5568">Dejar los datos listos</text>
 <text x="24" y="511" font-size="11" font-weight="700" fill="#7A4A00">Módulo 01</text>
-<g><rect x="250" y="455" width="190" height="58" rx="8" fill="#FFFFFF" stroke="#1F4E8C" stroke-width="2"/><text x="262" y="477" font-size="14" font-weight="700" fill="#0F1B33">Conteo de filas</text><text x="262" y="494" font-size="11" fill="#4A5568">las seis tablas</text><text x="262" y="508" font-size="10" font-weight="700" fill="#7A4A00" letter-spacing="1">V01</text></g>
-<g><rect x="452" y="455" width="190" height="58" rx="8" fill="#FFFFFF" stroke="#1F4E8C" stroke-width="2"/><text x="464" y="477" font-size="14" font-weight="700" fill="#0F1B33">Maestro limpio</text><text x="464" y="494" font-size="11" fill="#4A5568">sin tocar el original</text><text x="464" y="508" font-size="10" font-weight="700" fill="#7A4A00" letter-spacing="1">V02</text></g>
-<g><rect x="654" y="455" width="190" height="58" rx="8" fill="#FFFFFF" stroke="#1F4E8C" stroke-width="2"/><text x="666" y="477" font-size="14" font-weight="700" fill="#0F1B33">Columnas de control</text><text x="666" y="494" font-size="11" fill="#4A5568">factura normalizada…</text><text x="666" y="508" font-size="10" font-weight="700" fill="#7A4A00" letter-spacing="1">V03</text></g>
+<g class="pieza" data-orden="1" data-nombre="Conteo de filas"><rect x="250" y="455" width="190" height="58" rx="8"/><text class="n" x="262" y="477" font-size="14" font-weight="700">Conteo de filas</text><text class="d" x="262" y="494" font-size="11">las seis tablas</text><text class="v" x="262" y="508" font-size="10" font-weight="700" letter-spacing="1" data-base="V01">V01</text></g>
+<g class="pieza" data-orden="2" data-nombre="Maestro limpio"><rect x="452" y="455" width="190" height="58" rx="8"/><text class="n" x="464" y="477" font-size="14" font-weight="700">Maestro limpio</text><text class="d" x="464" y="494" font-size="11">sin tocar el original</text><text class="v" x="464" y="508" font-size="10" font-weight="700" letter-spacing="1" data-base="V02">V02</text></g>
+<g class="pieza" data-orden="3" data-nombre="Columnas de control"><rect x="654" y="455" width="190" height="58" rx="8"/><text class="n" x="666" y="477" font-size="14" font-weight="700">Columnas de control</text><text class="d" x="666" y="494" font-size="11">factura normalizada…</text><text class="v" x="666" y="508" font-size="10" font-weight="700" letter-spacing="1" data-base="V03">V03</text></g>
 <line x1="123.0" y1="530" x2="123.0" y2="592" stroke="#7A4A00" stroke-width="2" stroke-dasharray="5 4"/>
-<rect x="48.0" y="592" width="150" height="52" rx="8" fill="#0F1B33"/>
+<rect class="fuente" x="48.0" y="592" width="150" height="52" rx="8"/>
 <text x="58.0" y="614" font-size="12" font-weight="700" fill="#F7F4EC">tiendas.csv</text>
 <text x="58.0" y="632" font-size="11" fill="#F2B33D">12 tiendas</text>
 <line x1="293.8" y1="530" x2="293.8" y2="592" stroke="#7A4A00" stroke-width="2" stroke-dasharray="5 4"/>
-<rect x="218.8" y="592" width="150" height="52" rx="8" fill="#0F1B33"/>
+<rect class="fuente" x="218.8" y="592" width="150" height="52" rx="8"/>
 <text x="228.8" y="614" font-size="12" font-weight="700" fill="#F7F4EC">empleados.csv</text>
 <text x="228.8" y="632" font-size="11" fill="#F2B33D">usuarios y nómina</text>
 <line x1="464.6" y1="530" x2="464.6" y2="592" stroke="#7A4A00" stroke-width="2" stroke-dasharray="5 4"/>
-<rect x="389.6" y="592" width="150" height="52" rx="8" fill="#0F1B33"/>
+<rect class="fuente" x="389.6" y="592" width="150" height="52" rx="8"/>
 <text x="399.6" y="614" font-size="12" font-weight="700" fill="#F7F4EC">limites_aprobacion.csv</text>
 <text x="399.6" y="632" font-size="11" fill="#F2B33D">por cargo</text>
 <line x1="635.4000000000001" y1="530" x2="635.4000000000001" y2="592" stroke="#7A4A00" stroke-width="2" stroke-dasharray="5 4"/>
-<rect x="560.4000000000001" y="592" width="150" height="52" rx="8" fill="#0F1B33"/>
+<rect class="fuente" x="560.4000000000001" y="592" width="150" height="52" rx="8"/>
 <text x="570.4000000000001" y="614" font-size="12" font-weight="700" fill="#F7F4EC">proveedores.csv</text>
 <text x="570.4000000000001" y="632" font-size="11" fill="#F2B33D">maestro</text>
 <line x1="806.2" y1="530" x2="806.2" y2="592" stroke="#7A4A00" stroke-width="2" stroke-dasharray="5 4"/>
-<rect x="731.2" y="592" width="150" height="52" rx="8" fill="#0F1B33"/>
+<rect class="fuente" x="731.2" y="592" width="150" height="52" rx="8"/>
 <text x="741.2" y="614" font-size="12" font-weight="700" fill="#F7F4EC">pagos.csv</text>
 <text x="741.2" y="632" font-size="11" fill="#F2B33D">pagos de 2025</text>
 <line x1="977.0" y1="530" x2="977.0" y2="592" stroke="#7A4A00" stroke-width="2" stroke-dasharray="5 4"/>
-<rect x="902.0" y="592" width="150" height="52" rx="8" fill="#0F1B33"/>
+<rect class="fuente" x="902.0" y="592" width="150" height="52" rx="8"/>
 <text x="912.0" y="614" font-size="12" font-weight="700" fill="#F7F4EC">ventas_diarias.csv</text>
 <text x="912.0" y="632" font-size="11" fill="#F2B33D">por tienda y día</text>
 <rect x="400.0" y="550" width="300" height="26" rx="13" fill="#FFFFFF" stroke="#7A4A00" stroke-width="2"/>

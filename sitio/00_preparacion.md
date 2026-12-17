@@ -13,6 +13,8 @@
 
 ![Mapa de Aurora en cinco capas, de los seis CSV a la decisión](../assets/mapa_aurora.svg)
 
+[Ver el mapa por fases](../recursos/mapa_aurora_interactivo.html), para seguir en qué fase va el curso.
+
 Aurora es el caso que el docente resuelve a la vista; usted comprueba cada cifra en **su** Power BI. Este módulo deja el ambiente listo para que las 17 verificaciones funcionen a la primera.
 
 ## Al terminar usted va a…

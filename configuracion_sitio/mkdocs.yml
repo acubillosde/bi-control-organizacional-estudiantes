@@ -35,6 +35,7 @@ exclude_docs: |
   !/recursos/instalacion.md
   !/recursos/verificacion_ambiente.md
   !/recursos/preparacion_guiada.html
+  !/recursos/mapa_aurora_interactivo.html
   /datos/*
   !/datos/demo_aurora/
 
