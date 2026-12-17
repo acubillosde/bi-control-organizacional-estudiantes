@@ -2,6 +2,8 @@
 
 *Caso de demostración del curso: las presentaciones lo usan para mostrar cada concepto aplicado, de la unidad 1 a la 4.*
 
+![Mapa de Aurora en cinco capas: de los seis archivos CSV a la decisión; cada pieza indica la verificación V01 a V17 donde se construye](../assets/mapa_aurora.svg)
+
 **Tipo:** caso de enseñanza **ficticio**, escrito para este curso. **No es el caso integrador.** Su equipo trabaja con [COAGUA](../caso-integrador/caso_coagua.md); Aurora es el ejemplo resuelto que el docente muestra antes de que usted aplique lo mismo en COAGUA.
 **Datos:** [`datos/demo_aurora/`](../datos/README.md) · **Lectura:** unos 8 minutos
 

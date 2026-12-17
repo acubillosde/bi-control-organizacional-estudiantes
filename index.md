@@ -6,6 +6,12 @@ Un curso práctico para encontrar riesgos en los datos de una organización y co
 ![Ruta del curso: datos, ETL, modelo, medidas, tablero, alertas y pruebas, hallazgo y decisión](assets/ruta_base.svg)
 </div>
 
+## El mapa de Aurora
+
+Lo que construimos, capa por capa. Cada pieza dice en qué verificación se hace.
+
+![Mapa de Aurora en cinco capas: de los seis archivos CSV a la decisión; cada pieza indica la verificación V01 a V17 donde se construye](assets/mapa_aurora.svg)
+
 ## Cómo se trabaja cada módulo
 
 1. **Prediga** en papel qué cree que va a dar.
