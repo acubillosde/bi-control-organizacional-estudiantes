@@ -1,0 +1,84 @@
+/* Identidad visual del curso: «Amanecer de Aurora» (azul noche, azul medio y ámbar).
+   Las razones de contraste se calculan en scripts/contraste.py y deben ser de 4.5:1 o más. */
+
+:root {
+  --aurora-noche: #0B1F3A;
+  --aurora-azul: #1D4E89;
+  --aurora-ambar: #F2A93B;
+  --aurora-ambar-oscuro: #8A4B00;
+  --aurora-papel: #FFF9EE;
+}
+
+/* Modo claro */
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: var(--aurora-noche);
+  --md-primary-fg-color--light: var(--aurora-azul);
+  --md-primary-fg-color--dark: #06101F;
+  --md-primary-bg-color: #FFFFFF;
+  --md-accent-fg-color: var(--aurora-ambar-oscuro);
+  --md-typeset-a-color: var(--aurora-azul);
+  --md-default-fg-color: #1B2638;
+  --md-default-fg-color--light: #4A5568;
+  --aurora-aviso-fondo: var(--aurora-papel);
+  --aurora-aviso-borde: var(--aurora-ambar-oscuro);
+}
+
+/* Modo oscuro */
+[data-md-color-scheme="slate"] {
+  --md-hue: 215;
+  --md-primary-fg-color: var(--aurora-noche);
+  --md-primary-bg-color: #FFFFFF;
+  --md-default-bg-color: #0B1526;
+  --md-default-fg-color: #E8EEF8;
+  --md-default-fg-color--light: #C9D2E0;
+  --md-accent-fg-color: #F7C873;
+  --md-typeset-a-color: #F7C873;
+  --aurora-aviso-fondo: #13294B;
+  --aurora-aviso-borde: #F7C873;
+}
+
+.md-header { border-bottom: 3px solid var(--aurora-ambar); }
+.md-header .md-header__button.md-logo img { height: 1.6rem; }
+
+/* Fila de metadatos de cada módulo (tiempo, lugar, herramientas, agenda) */
+.metadatos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: .5rem;
+  margin: 1rem 0 1.5rem;
+  padding: .75rem 1rem;
+  border: 2px solid var(--aurora-aviso-borde);
+  border-radius: .5rem;
+  background: var(--aurora-aviso-fondo);
+}
+.metadatos p { margin: 0; }
+.metadatos strong { display: block; font-size: .8em; text-transform: uppercase; letter-spacing: .04em; }
+
+/* Diagrama de ruta: el SVG lleva su propio fondo, así se lee igual en modo claro y oscuro */
+.ruta { margin: 1rem 0 1.5rem; }
+.ruta img { width: 100%; height: auto; border-radius: .6rem; }
+
+/* Checkpoints: borde propio, no solo color */
+.checkpoint {
+  margin: 1rem 0;
+  padding: .6rem 1rem;
+  border-left: 6px solid var(--aurora-azul);
+  background: var(--aurora-aviso-fondo);
+  border-radius: 0 .4rem .4rem 0;
+}
+[data-md-color-scheme="slate"] .checkpoint { border-left-color: #9CC3F0; }
+.checkpoint p { margin: 0; }
+
+/* Resultado esperado desplegable */
+.md-typeset details.success { border-color: var(--aurora-azul); }
+
+.md-typeset table:not([class]) th { background: var(--aurora-noche); color: #FFFFFF; }
+
+/* Sin JavaScript adicional y respetando a quien reduce el movimiento */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+@media (max-width: 480px) {
+  .metadatos { grid-template-columns: 1fr; }
+}

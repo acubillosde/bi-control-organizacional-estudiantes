@@ -1,0 +1,126 @@
+site_name: Inteligencia de Negocios · Aurora paso a paso
+site_description: Módulos guiados del curso Seminario de Interacción 7, con el caso ficticio Tiendas Aurora como hilo.
+site_url: https://acubillosde.github.io/bi-control-organizacional-estudiantes/
+repo_url: https://github.com/acubillosde/bi-control-organizacional-estudiantes
+repo_name: Repositorio del curso
+copyright: Material del curso Inteligencia de Negocios. Los datos de Aurora y COAGUA son ficticios.
+
+# El sitio se construye sobre el repositorio de estudiantes (el que arma scripts/construir_repo_estudiantes.py),
+# donde ya no hay material del docente. exclude_docs deja solo lo que el sitio necesita; los enlaces a lo demás
+# los convierte scripts/hooks_sitio.py en enlaces absolutos al repositorio en GitHub.
+docs_dir: ..
+site_dir: ../../_site_aurora
+hooks:
+  - ../scripts/hooks_sitio.py
+
+exclude_docs: |
+  /*
+  !/index.md
+  !/sitio/
+  !/assets/
+  !/casos/
+  !/lecturas/
+  !/recursos/
+  !/datos/
+  /casos/*
+  !/casos/caso_tiendas_aurora.md
+  !/casos/verificacion_aurora.md
+  !/casos/verificacion_aurora.ipynb
+  !/casos/00_verificar_ambiente.ipynb
+  !/casos/aurora_base_de_datos.md
+  !/casos/aurora_conexion_power_bi.md
+  /lecturas/*
+  !/lecturas/notas_conceptuales/
+  /recursos/*
+  !/recursos/instalacion.md
+  !/recursos/verificacion_ambiente.md
+  !/recursos/preparacion_guiada.html
+  /datos/*
+  !/datos/demo_aurora/
+
+validation:
+  links:
+    not_found: warn
+    absolute_links: info
+    unrecognized_links: warn
+  anchors: warn
+
+theme:
+  name: material
+  language: es
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
+  font: false
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/weather-night
+        name: Cambiar a modo oscuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Cambiar a modo claro
+  features:
+    - navigation.instant
+    - navigation.sections
+    - navigation.top
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+extra_css:
+  - assets/extra.css
+
+plugins:
+  - search:
+      lang: es
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify {kwds: {case: lower}}
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tabbed:
+      alternate_style: true
+
+extra:
+  repo_blob: https://github.com/acubillosde/bi-control-organizacional-estudiantes/blob/main/
+
+nav:
+  - Inicio: index.md
+  - Módulos:
+      - "00 · Preparación": sitio/00_preparacion.md
+      - "01 · De los datos a la decisión": sitio/01_datos_a_decision.md
+      - "02 · Calidad, modelo e indicadores": sitio/02_calidad_modelo.md
+      - "03 · Del tablero al mensaje": sitio/03_tablero_mensaje.md
+      - "04 · Pruebas forenses": sitio/04_pruebas_forenses.md
+      - "05 · De detectar a prevenir": sitio/05_detectar_a_prevenir.md
+      - "06 · Cierre y puente a COAGUA": sitio/06_cierre.md
+  - Referencia:
+      - Caso Tiendas Aurora: casos/caso_tiendas_aurora.md
+      - Guía de verificación V01 a V17: casos/verificacion_aurora.md
+      - Datos de Aurora: sitio/datos_aurora.md
+      - Instalación: recursos/instalacion.md
+      - Verificación de ambiente: recursos/verificacion_ambiente.md
+      - Aurora en una base de datos: casos/aurora_base_de_datos.md
+      - Conexión desde Power BI: casos/aurora_conexion_power_bi.md
+      - Notas conceptuales:
+          - Índice: lecturas/notas_conceptuales/README.md
+          - "1 · Del dato a la decisión": lecturas/notas_conceptuales/01_del_dato_a_la_decision.md
+          - "2 · Hechos, dimensiones y granularidad": lecturas/notas_conceptuales/02_hechos_dimensiones_granularidad.md
+          - "3 · CRISP-DM": lecturas/notas_conceptuales/03_crisp_dm.md
+          - "4 · Tipos de modelos": lecturas/notas_conceptuales/04_tipos_de_modelos.md
+          - "5 · Claves y relaciones": lecturas/notas_conceptuales/05_claves_cardinalidad_relaciones.md
+          - "6 · DAX desde cero": lecturas/notas_conceptuales/06_dax_desde_cero.md
+          - "7 · Ley de Benford": lecturas/notas_conceptuales/07_ley_de_benford.md
+          - Glosario: lecturas/notas_conceptuales/glosario.md

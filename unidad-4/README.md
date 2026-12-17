@@ -26,7 +26,9 @@
 | Actividades (L3, T4, PB, PC) | [actividades.md](actividades.md) |
 | Caso | [Watson](../casos/caso_watson.md) |
 | Verificación en Power BI y Python (caso Aurora) | [V13 a V17](../casos/verificacion_aurora.md): prediga, construya en Power BI, contraste en Python, compare y concluya con los datos de Aurora |
+| Módulo guiado paso a paso | [Módulo 04 del sitio](../sitio/04_pruebas_forenses.md): conceptos, pasos con checkpoints y un puente a COAGUA |
 | Prácticas | [03 DAX (Benford, alertas)](../practicas-powerbi/03_dax/README.md) · [05 Python/R](../practicas-powerbi/05_python_r/README.md) |
 | Scripts | `deteccion_anomalias.py` y `modelo_credito.py`: se publican al cerrar el T4 |
+| Módulo guiado de la base de datos (opcional) | [Módulo 05 del sitio](../sitio/05_detectar_a_prevenir.md) |
 | Mejores prácticas con base de datos (opcional, sin nota) | [Aurora en una base de datos](../casos/aurora_base_de_datos.md) · [Conexión desde Power BI](../casos/aurora_conexion_power_bi.md) |
 | Quiz de cierre | [Quiz U4](../evaluacion/quizzes/quiz_u4.md) |

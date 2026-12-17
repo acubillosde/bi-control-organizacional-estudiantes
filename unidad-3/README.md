@@ -24,4 +24,5 @@
 | Actividades (L2 parte 2, T3) | [actividades.md](actividades.md) |
 | Práctica | [04 Dashboards y storytelling](../practicas-powerbi/04_dashboards/README.md) |
 | Verificación en Power BI y Python (caso Aurora) | [V10 a V12](../casos/verificacion_aurora.md): prediga, construya en Power BI, contraste en Python, compare y concluya con los datos de Aurora |
+| Módulo guiado paso a paso | [Módulo 03 del sitio](../sitio/03_tablero_mensaje.md): conceptos, pasos con checkpoints y un puente a COAGUA |
 | Quiz de cierre | [Quiz U3](../evaluacion/quizzes/quiz_u3.md) |

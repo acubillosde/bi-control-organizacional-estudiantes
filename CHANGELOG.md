@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-16 · Sitio de módulos guiados con Aurora
+
+- Sitio con siete módulos (00 a 06) que guían las verificaciones V01 a V17: conceptos con analogías, pasos con checkpoints, resultado esperado plegado, «Si algo sale mal» y un puente «Ahora hágalo usted en COAGUA» **sin respuestas**.
+- [Verificación de ambiente](recursos/verificacion_ambiente.md) de 3 minutos con [cuaderno de Colab](casos/00_verificar_ambiente.ipynb) y [preparación guiada](recursos/preparacion_guiada.html).
+
 ## 2026-12-05 · Guía del equipo para el caso COAGUA
 
 - Nueva [guía del equipo](caso-integrador/guia_del_equipo.md): 13 pasos para construir el entregable de principio a fin, con el código de Power Query y DAX, la verificación de cada medida y el informe con sus anexos. No indica cuántas anomalías hay ni cuáles son.

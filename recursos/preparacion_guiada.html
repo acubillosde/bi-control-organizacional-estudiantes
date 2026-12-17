@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preparación guiada · Aurora</title>
+<style>
+  :root{--noche:#0F1B33;--papel:#F7F4EC;--tinta:#16213A;--ambar:#7A4A00;--ambar-v:#F2B33D;--azul:#1F4E8C;--ok:#1B6B3A;--borde:#C9C3B3}
+  *{box-sizing:border-box}
+  body{margin:0;font:18px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;background:var(--papel);color:var(--tinta)}
+  header{background:var(--noche);color:#F7F4EC;padding:1rem 1.25rem}
+  header h1{margin:0;font-size:1.15rem}
+  main{max-width:46rem;margin:0 auto;padding:1rem 1.25rem 5rem}
+  .progreso{display:flex;gap:.4rem;margin:1rem 0;padding:0;list-style:none}
+  .progreso li{flex:1;height:.6rem;border-radius:.3rem;background:#DDD7C6;border:1px solid var(--borde)}
+  .progreso li.hecho{background:var(--ok);border-color:var(--ok)}
+  .progreso li.actual{background:var(--ambar-v);border-color:var(--ambar)}
+  section.paso{background:#fff;border:2px solid var(--borde);border-radius:.6rem;padding:1.25rem;margin:1rem 0}
+  section.paso h2{margin:.1rem 0 .6rem;font-size:1.3rem;color:var(--azul)}
+  .etiqueta{font-weight:700;color:var(--ambar)}
+  .escena{display:flex;align-items:center;gap:1rem;margin:.8rem 0}
+  .escena svg{width:100%;max-width:26rem;height:auto}
+  .check{border-left:6px solid var(--ok);background:#EAF3EC;padding:.6rem .9rem;margin:.9rem 0;border-radius:.3rem}
+  nav.controles{position:fixed;bottom:0;left:0;right:0;background:var(--noche);display:flex;gap:.6rem;justify-content:center;padding:.7rem}
+  button{font:inherit;padding:.55rem 1.2rem;border-radius:.4rem;border:2px solid #F7F4EC;background:#F7F4EC;color:var(--noche);cursor:pointer}
+  button:focus-visible{outline:3px solid var(--ambar-v);outline-offset:2px}
+  button[disabled]{opacity:.5;cursor:default}
+  /* Sin JavaScript todos los pasos se leen como texto, uno debajo de otro. */
+  .js section.paso{display:none}
+  .js section.paso.visible{display:block}
+  .js .escena .pulso{animation:pulso 1.6s ease-in-out infinite}
+  @keyframes pulso{50%{opacity:.45}}
+  @media (prefers-reduced-motion:reduce){.js .escena .pulso{animation:none}*{scroll-behavior:auto!important}}
+  noscript .aviso{display:none}
+</style>
+</head>
+<body>
+<header><h1>Preparación guiada · Tiendas Aurora (unos 15 minutos)</h1></header>
+<main>
+<p>Cuatro pasos para dejar su computador listo. Use las flechas del teclado ← → o los botones de abajo. Sin JavaScript, todo se lee como una lista.</p>
+<ol class="progreso" id="progreso" aria-label="Progreso"></ol>
+
+<section class="paso" aria-labelledby="p1">
+  <h2 id="p1">Paso 1 de 4 · Instale Power BI Desktop</h2>
+  <div class="escena">
+    <svg viewBox="0 0 260 90" role="img" aria-labelledby="t1 d1"><title id="t1">Un computador recibe un programa</title><desc id="d1">Una flecha va de la palabra «Descarga» a un computador que dice «Power BI».</desc>
+      <rect x="4" y="22" width="80" height="42" rx="6" fill="#F7F4EC" stroke="#16213A" stroke-width="2"/><text x="44" y="48" text-anchor="middle" font-size="13" fill="#16213A">Descarga</text>
+      <path class="pulso" d="M92 43h60" stroke="#7A4A00" stroke-width="3" fill="none"/><path d="M148 36l10 7-10 7z" fill="#7A4A00"/>
+      <rect x="166" y="14" width="88" height="54" rx="6" fill="#0F1B33"/><text x="210" y="46" text-anchor="middle" font-size="13" fill="#F7F4EC">Power BI</text></svg>
+  </div>
+  <p>Instale Power BI Desktop con la <a href="instalacion/">guía de instalación</a>. Es gratuito. Si usa Mac, la misma guía explica las alternativas.</p>
+  <div class="check"><span class="etiqueta">✅ Checkpoint.</span> Power BI abre y en <em>Ayuda → Acerca de</em> aparece su versión.</div>
+</section>
+
+<section class="paso" aria-labelledby="p2">
+  <h2 id="p2">Paso 2 de 4 · Descargue los seis archivos de Aurora</h2>
+  <div class="escena">
+    <svg viewBox="0 0 260 90" role="img" aria-labelledby="t2 d2"><title id="t2">Seis archivos en una carpeta</title><desc id="d2">Seis hojas pequeñas dentro de una carpeta: tiendas, empleados, límites, proveedores, pagos y ventas.</desc>
+      <rect x="20" y="20" width="220" height="56" rx="6" fill="#F2B33D" stroke="#7A4A00" stroke-width="2"/>
+      <g fill="#fff" stroke="#16213A"><rect x="32" y="30" width="28" height="36"/><rect x="64" y="30" width="28" height="36"/><rect x="96" y="30" width="28" height="36"/><rect x="128" y="30" width="28" height="36"/><rect x="160" y="30" width="28" height="36"/><rect x="192" y="30" width="28" height="36"/></g>
+      <text x="130" y="14" text-anchor="middle" font-size="12" fill="#16213A">datos/demo_aurora</text></svg>
+  </div>
+  <p>Descargue el repositorio con <em>Code → Download ZIP</em> y descomprímalo. No abra los CSV desde dentro del ZIP ni con Excel.</p>
+  <div class="check"><span class="etiqueta">✅ Checkpoint.</span> Ve seis archivos <code>.csv</code> en una carpeta de su computador.</div>
+</section>
+
+<section class="paso" aria-labelledby="p3">
+  <h2 id="p3">Paso 3 de 4 · Verifique el ambiente</h2>
+  <div class="escena">
+    <svg viewBox="0 0 260 90" role="img" aria-labelledby="t3 d3"><title id="t3">Un semáforo de tres niveles</title><desc id="d3">Tres círculos con texto: Listo, Con avisos y Falta algo.</desc>
+      <circle cx="40" cy="45" r="24" fill="#1B6B3A"/><text x="40" y="49" text-anchor="middle" font-size="11" fill="#fff">Listo</text>
+      <circle cx="130" cy="45" r="24" fill="#F2B33D" stroke="#7A4A00" stroke-width="2"/><text x="130" y="49" text-anchor="middle" font-size="10" fill="#16213A">Avisos</text>
+      <circle cx="220" cy="45" r="24" fill="#fff" stroke="#8A1C1C" stroke-width="4" stroke-dasharray="5 3"/><text x="220" y="49" text-anchor="middle" font-size="10" fill="#8A1C1C">Falta</text></svg>
+  </div>
+  <p>Abra el cuaderno de Colab de la <a href="verificacion_ambiente/">verificación de ambiente</a> y ejecútelo completo. Copie el resumen y envíelo al docente.</p>
+  <div class="check"><span class="etiqueta">✅ Checkpoint.</span> El cuaderno termina con un resultado de tres niveles.</div>
+</section>
+
+<section class="paso" aria-labelledby="p4">
+  <h2 id="p4">Paso 4 de 4 · Cargue las seis tablas en Power BI</h2>
+  <div class="escena">
+    <svg viewBox="0 0 260 90" role="img" aria-labelledby="t4 d4"><title id="t4">Seis tablas sin relaciones</title><desc id="d4">Seis rectángulos separados, sin líneas entre ellos, que representan tablas aún no relacionadas.</desc>
+      <g fill="#fff" stroke="#1F4E8C" stroke-width="2"><rect x="10" y="12" width="72" height="30"/><rect x="94" y="12" width="72" height="30"/><rect x="178" y="12" width="72" height="30"/><rect x="10" y="50" width="72" height="30"/><rect x="94" y="50" width="72" height="30"/><rect x="178" y="50" width="72" height="30"/></g></svg>
+  </div>
+  <p>Siga la preparación de la <a href="../casos/verificacion_aurora/#preparación-una-sola-vez">guía de verificación</a>: cargue los seis CSV con <em>Transformar datos</em>, cambie los nombres de las consultas y revise los tipos de dato. No cree relaciones todavía.</p>
+  <div class="check"><span class="etiqueta">✅ Checkpoint.</span> Hay seis tablas con los nombres de la guía, las fechas son de tipo Fecha y las tildes se leen bien.</div>
+</section>
+
+<noscript><p>Está viendo la versión de texto: los cuatro pasos aparecen uno tras otro.</p></noscript>
+</main>
+<nav class="controles" id="controles" hidden aria-label="Navegación entre pasos">
+  <button id="ant" type="button">← Anterior</button>
+  <button id="sig" type="button">Siguiente →</button>
+</nav>
+<script>
+(function(){
+  var pasos=[].slice.call(document.querySelectorAll('section.paso'));
+  var barra=document.getElementById('progreso');
+  var ant=document.getElementById('ant'), sig=document.getElementById('sig');
+  document.documentElement.classList.add('js');
+  document.getElementById('controles').hidden=false;
+  var i=0;
+  pasos.forEach(function(){barra.appendChild(document.createElement('li'));});
+  function mostrar(n){
+    i=Math.max(0,Math.min(pasos.length-1,n));
+    pasos.forEach(function(p,k){p.classList.toggle('visible',k===i);});
+    [].slice.call(barra.children).forEach(function(li,k){li.className=k<i?'hecho':(k===i?'actual':'');});
+    ant.disabled=i===0; sig.disabled=i===pasos.length-1;
+    var h=pasos[i].querySelector('h2'); h.setAttribute('tabindex','-1'); h.focus({preventScroll:false});
+  }
+  ant.onclick=function(){mostrar(i-1)}; sig.onclick=function(){mostrar(i+1)};
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight')mostrar(i+1); else if(e.key==='ArrowLeft')mostrar(i-1);
+  });
+  mostrar(0);
+})();
+</script>
+</body>
+</html>

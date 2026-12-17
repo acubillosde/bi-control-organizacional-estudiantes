@@ -1,0 +1,45 @@
+name: Sitio del curso
+
+# Publica el sitio en GitHub Pages SOLO al hacer push a main del repositorio de estudiantes.
+# El docente debe revisarlo antes de activar Pages (Settings > Pages > Source: GitHub Actions).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  construir:
+    # Nunca se publica desde el repositorio del docente: allí hay material que no es público.
+    if: github.repository == 'acubillosde/bi-control-organizacional-estudiantes'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-docs.txt
+      - run: pip install -r requirements-docs.txt
+      - run: mkdocs build --strict -f configuracion_sitio/mkdocs.yml -d "${{ runner.temp }}/sitio"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/sitio
+
+  publicar:
+    needs: construir
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - id: despliegue
+        uses: actions/deploy-pages@v4

@@ -4,6 +4,9 @@
 2 créditos · 96 horas (24 presenciales en 3 sábados + 72 de trabajo independiente) · Power BI
 
 
+## Sitio de módulos guiados
+Si va a comenzar, use el **sitio del curso**: siete módulos (00 a 06) que guían las 17 verificaciones del caso Tiendas Aurora, con ejemplos resueltos y un puente final hacia COAGUA. Empiece por el [módulo 00 · Preparación](sitio/00_preparacion.md) y, antes de la primera clase, haga la [verificación de ambiente](recursos/verificacion_ambiente.md) (3 minutos). Para ver la preparación animada, abra [preparacion_guiada.html](recursos/preparacion_guiada.html) en su navegador.
+
 ## Presentación
 Este curso forma a profesionales del control, la auditoría y el aseguramiento para **diseñar, implementar y comunicar soluciones de inteligencia de negocios** que permitan monitorear riesgos, detectar anomalías y apoyar las decisiones de los órganos de control. Se aprende haciendo: a lo largo de siete semanas, cada equipo construye en Power BI un tablero de control interno para una cooperativa agrofinanciera ficticia (COAGUA), con datos sintéticos que contienen irregularidades por descubrir, y lo sustenta ante un comité de auditoría.
 
